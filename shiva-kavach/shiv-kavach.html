@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>शिव कवचम्</title>
+  <style>
+    :root {
+      --bg: #f6f0e4;
+      --paper: #fffdf8;
+      --ink: #241914;
+      --muted: #6a5649;
+      --accent: #8f2d14;
+      --accent-soft: #efe0d3;
+      --border: #d9c5b3;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(143, 45, 20, 0.10), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(112, 79, 45, 0.10), transparent 22%),
+        linear-gradient(180deg, #f8f2e7 0%, #f2eadc 100%);
+      color: var(--ink);
+      font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", serif;
+      line-height: 1.6;
+      font-size: 13.5px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    .cover {
+      min-height: 255mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 28px 24px;
+    }
+
+    .trident {
+      font-size: 42px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .cover-note {
+      margin: 18px auto 0;
+      max-width: 620px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.72);
+    }
+
+    .mantra-strip {
+      display: inline-block;
+      margin: 0 auto;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 21px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    .lead {
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin: 10px 0 14px;
+      box-shadow: 0 8px 24px rgba(64, 33, 18, 0.05);
+    }
+
+    .meta-grid,
+    .guidance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .meta-item,
+    .guide-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .meta-item strong,
+    .guide-card strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    ol {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .verse-card {
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--paper);
+      break-inside: avoid;
+    }
+
+    .verse-no {
+      background: linear-gradient(90deg, #8f2d14, #b45725);
+      color: #fff8f0;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    .verse-body {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 0;
+    }
+
+    .sanskrit,
+    .meaning {
+      padding: 14px 16px;
+    }
+
+    .sanskrit {
+      background: #fffaf3;
+      border-right: 1px solid var(--border);
+      white-space: pre-line;
+      font-size: 15px;
+    }
+
+    .meaning {
+      color: #3e3028;
+    }
+
+    .section-tag {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .closing {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(143, 45, 20, 0.08), rgba(143, 45, 20, 0.02));
+      border: 1px solid var(--border);
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .page-break {
+      break-before: page;
+    }
+
+    @media print {
+      .page {
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .meta-grid,
+      .guidance-grid,
+      .verse-body {
+        grid-template-columns: 1fr;
+      }
+
+      .sanskrit {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="cover">
+      <div class="trident">ॐ</div>
+      <div class="mantra-strip">ॐ नमः शिवाय</div>
+      <h1>शिव कवचम्</h1>
+      <div class="subtitle">संस्कृत पाठ, हिन्दी भावार्थ एवं साधना-मार्गदर्शिका</div>
+      <div class="cover-note">
+        <p><strong>उद्देश्य</strong>: यह पुस्तिका नियमित पाठ, स्वाध्याय और भक्तिभाव से जप के लिए तैयार की गई है। इसमें पारंपरिक <em>विनियोग</em>, <em>न्यास</em>, <em>ध्यान</em>, मुख्य <em>शिव कवचम्</em>, हिन्दी भावार्थ तथा पाठ के लिए व्यावहारिक मार्गदर्शन शामिल है।</p>
+        <p class="small">यदि आप किसी विशिष्ट गुरु-परंपरा, संप्रदाय या परिवार-परंपरा का अनुसरण करते हैं, तो उसी पद्धति को प्राथमिकता दें।</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>ग्रंथ-विवरण</h2>
+      <p class="lead">शिव कवच का भाव यह है कि साधक अपने शरीर, मन, प्राण और समस्त दिशाओं को शिव-चेतना की रक्षा में समर्पित करता है। कवच का पाठ केवल भय-निवारण के लिए नहीं, बल्कि अंतःशुद्धि, निर्भयता, धैर्य और शिवमय स्मरण के लिए भी किया जाता है।</p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>ऋषिः</strong>
+          <div>ऋषभ-योगीश्वर</div>
+        </div>
+        <div class="meta-item">
+          <strong>छन्दः</strong>
+          <div>अनुष्टुप्</div>
+        </div>
+        <div class="meta-item">
+          <strong>देवता</strong>
+          <div>श्री-सांबसदाशिव</div>
+        </div>
+        <div class="meta-item">
+          <strong>बीजम्</strong>
+          <div>ॐ</div>
+        </div>
+        <div class="meta-item">
+          <strong>शक्ति</strong>
+          <div>नमः</div>
+        </div>
+        <div class="meta-item">
+          <strong>कीलकम्</strong>
+          <div>शिवायेति</div>
+        </div>
+      </div>
+      <div class="panel">
+        <p><strong>विनियोगः</strong></p>
+        <p>सांबसदाशिवप्रीत्यर्थे जपे विनियोगः॥</p>
+        <p class="small">अर्थ: यह जप सांबसदाशिव की प्रसन्नता, शिवस्मरण की गहराई, आंतरिक रक्षा और कल्याण के लिए किया जाता है।</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>पाठ से पहले की तैयारी</h2>
+      <div class="guidance-grid">
+        <div class="guide-card">
+          <strong>स्थान</strong>
+          स्वच्छ, शांत और व्यवस्थित स्थान चुनें। पूर्व या उत्तराभिमुख बैठना पारंपरिक रूप से शुभ माना जाता है। यदि सम्भव हो तो शिव-चित्र, शिवलिंग, दीप या एक स्वच्छ आसन रखें।
+        </div>
+        <div class="guide-card">
+          <strong>समय</strong>
+          ब्रह्ममुहूर्त, प्रातःकाल, सायं प्रदोष-काल, सोमवार, मासिक शिवरात्रि या चतुर्दशी का समय विशेष अनुकूल माना जाता है। नियमितता, समय से भी अधिक महत्त्वपूर्ण है।
+        </div>
+        <div class="guide-card">
+          <strong>मानसिक अवस्था</strong>
+          पाठ से पहले कुछ क्षण शांत बैठें। श्वास को सम करें, चिंता को ढीला छोड़ें, और यह भाव रखें कि आप शिव-स्मरण में प्रवेश कर रहे हैं; जल्दी, क्रोध या अस्थिरता से पाठ न करें।
+        </div>
+        <div class="guide-card">
+          <strong>भावना</strong>
+          शिव को केवल बाहरी देवता नहीं, बल्कि अपने भीतर की चेतना, करुणा, निर्भयता, विवेक और रक्षक प्रकाश के रूप में अनुभव करें। कवच का सार यही आंतरिक समर्पण है।
+        </div>
+        <div class="guide-card">
+          <strong>सामग्री</strong>
+          आसन, स्वच्छ जल, दीपक, धूप, बिल्वपत्र, अक्षत, पुष्प, रुद्राक्ष या भस्म में से जो सरलता से उपलब्ध हो। सामग्री अनिवार्य नहीं; श्रद्धा और शुद्धता प्रधान हैं।
+        </div>
+        <div class="guide-card">
+          <strong>संकल्प</strong>
+          मन ही मन अपना संकल्प स्पष्ट करें: रक्षा, भय-नाश, मानसिक शांति, आरोग्य, शिवभक्ति, परिवार-मंगल या आध्यात्मिक उन्नति। संकल्प सरल और सात्त्विक रखें।
+        </div>
+      </div>
+      <div class="panel">
+        <h3>संक्षिप्त पाठ-विधि</h3>
+        <ol>
+          <li>स्नान या कम से कम हाथ-मुँह धोकर, स्वच्छ वस्त्र धारण करें।</li>
+          <li>आसन पर स्थिर बैठकर तीन से नौ गहरी श्वास लें और मन को एकत्र करें।</li>
+          <li>ॐ नमः शिवाय का कुछ बार जप करके विनियोग बोलें।</li>
+          <li>यदि अभ्यास हो तो करन्यास और हृदयादि न्यास करें; अन्यथा श्रद्धापूर्वक केवल विनियोग के बाद ध्यान करें।</li>
+          <li>ध्यान-श्लोक पढ़ें और शिवस्वरूप को हृदय में स्थित अनुभव करें।</li>
+          <li>पंचपूजा या सरल नमस्कार के बाद मुख्य कवच का पाठ करें।</li>
+          <li>अंत में अपनी प्रार्थना, क्षमा-याचना और शांति-पाठ करें।</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="page-break">
+      <h2>न्यास, ध्यान और प्रारम्भिक अंश</h2>
+
+      <div class="verse-card">
+        <div class="verse-no">करन्यासः</div>
+        <div class="verse-body">
+          <div class="sanskrit">ॐ सदाशिवाय अङ्गुष्ठाभ्यां नमः।
+नं गङ्गाधराय तर्जनीभ्यां नमः।
+मं मृत्युञ्जयाय मध्यमाभ्यां नमः।
+शिं शूलपाणये अनामिकाभ्यां नमः।
+वां पिनाकपाणये कनिष्ठिकाभ्यां नमः।
+यं उमापतये करतलकरपृष्ठाभ्यां नमः॥</div>
+          <div class="meaning">
+            <span class="section-tag">अर्थ</span>
+            करन्यास में साधक अपने हाथों को शिव की विविध शक्तियों का आसन मानता है। इसका भाव यह है कि आगे होने वाला जप, स्पर्श, पूजा और कर्म सब शिवमय होकर पवित्र बनें।
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">हृदयादि न्यासः</div>
+        <div class="verse-body">
+          <div class="sanskrit">ॐ सदाशिवाय हृदयाय नमः।
+नं गङ्गाधराय शिरसे स्वाहा।
+मं मृत्युञ्जयाय शिखायै वषट्।
+शिं शूलपाणये कवचाय हुम्।
+वां पिनाकपाणये नेत्रत्रयाय वौषट्।
+यं उमापतये अस्त्राय फट्॥</div>
+          <div class="meaning">
+            <span class="section-tag">अर्थ</span>
+            हृदय, शिर, शिखा, नेत्र और समस्त देह पर शिव-तत्त्व की रक्षा प्रतिष्ठित की जाती है। इससे साधक बाह्य और आन्तरिक दोनों स्तरों पर संरक्षण का संकल्प करता है।
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">दिग्बन्धः</div>
+        <div class="verse-body">
+          <div class="sanskrit">भूर्भुवस्सुवरोमिति दिग्बन्धः॥</div>
+          <div class="meaning">
+            <span class="section-tag">अर्थ</span>
+            इसका भाव है कि साधक अपने चारों ओर दिव्य संरक्षण-परिधि स्थापित करता है और पाठ के लिए एक पवित्र आंतरिक क्षेत्र रचता है।
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">ध्यानम्</div>
+        <div class="verse-body">
+          <div class="sanskrit">वज्रदंष्ट्रं त्रिनयनं कालकण्ठमरिन्दमम्।
+सहस्रकरमत्युग्रं वन्दे शम्भुमुमापतिम्॥
+
+रुद्राक्षकङ्कणलसत्करदण्डयुग्मः
+भालान्तरालसितभस्मधृतत्रिपुण्ड्रः।
+पञ्चाक्षरं परिपठन् वरमन्त्रराजं
+ध्यायन् सदा पशुपतिं शरणं व्रजेथाः॥</div>
+          <div class="meaning">
+            <span class="section-tag">भावार्थ</span>
+            मैं उमा-पति शंभु को प्रणाम करता हूँ, जिनकी शक्ति अजेय है, तीन नेत्र हैं, जो काल का भी अतिक्रमण करते हैं और समस्त बाधाओं का विनाश करते हैं।
+            रुद्राक्ष-कंकण से विभूषित करों वाले, ललाट पर भस्म का त्रिपुण्ड्र धारण किए हुए पशुपति का पञ्चाक्षरी मंत्र जपते हुए सदा ध्यान और शरण ग्रहण करनी चाहिए।
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">पञ्चपूजा</div>
+        <div class="verse-body">
+          <div class="sanskrit">लं पृथिव्यात्मने गन्धं समर्पयामि।
+हं आकाशात्मने पुष्पैः पूजयामि।
+यं वाय्वात्मने धूपमाघ्रापयामि।
+रं अग्न्यात्मने दीपं दर्शयामि।
+वं अमृतात्मने अमृतं महा नैवेद्यं निवेदयामि।
+सं सर्वात्मने सर्वोपचारपूजां समर्पयामि॥</div>
+          <div class="meaning">
+            <span class="section-tag">अर्थ</span>
+            पंचमहाभूतों में व्याप्त शिव को गंध, पुष्प, धूप, दीप और नैवेद्य अर्पित किए जाते हैं। इसका संकेत यह है कि सम्पूर्ण जगत शिवस्वरूप है और सारी पूजा उन्हीं को समर्पित है।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>शिव कवचम्</h2>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 1</div>
+        <div class="verse-body">
+          <div class="sanskrit">अतः परं सर्वपुराणगुह्यं
+निःशेषपापौघहरं पवित्रम्।
+जयप्रदं सर्वविपत्प्रमोचनं
+वक्ष्यामि शैवं कवचं हिताय ते॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>अब मैं तुम्हारे हित के लिए उस पवित्र शैव कवच का वर्णन करता हूँ, जो पापसमूह का नाश करने वाला, विजय प्रदान करने वाला और सभी विपत्तियों से छुड़ाने वाला है।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 2</div>
+        <div class="verse-body">
+          <div class="sanskrit">नमस्कृत्य महादेवं विश्वव्यापिनमीश्वरम्।
+वक्ष्ये शिवमयं वर्म सर्वरक्षाकरं नृणाम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>विश्वव्यापक ईश्वर महादेव को प्रणाम करके मैं मनुष्यों के लिए सर्वरक्षाकारक शिवमय कवच कहता हूँ।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 3</div>
+        <div class="verse-body">
+          <div class="sanskrit">शुचौ देशे समासीनो यथावत्कल्पितासने।
+जितेन्द्रियो जितप्राणश्चिन्तयेच्छिवमव्ययम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>शुद्ध स्थान में उचित आसन पर बैठकर, इन्द्रियों और प्राणों को संयत करके साधक अविनाशी शिव का ध्यान करे।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 4</div>
+        <div class="verse-body">
+          <div class="sanskrit">हृत्पुण्डरीकान्तरसन्निविष्टं
+स्वतेजसा व्याप्तनभोऽवकाशम्।
+अतीन्द्रियं सूक्ष्ममनन्तमाद्यं
+ध्यायेत्परानन्दमयं महेशम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>हृदय-कमल में विराजमान, अपनी ज्योति से आकाश को व्यापने वाले, इन्द्रियों से परे, सूक्ष्म, अनंत, आदि और परमानन्दस्वरूप महेश्वर का ध्यान करना चाहिए।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 5</div>
+        <div class="verse-body">
+          <div class="sanskrit">ध्यानावधूताखिलकर्मबन्धः
+चिरं चिदानन्दनिमग्नचेताः।
+षडक्षरन्याससमाहितात्मा
+शैवेन कुर्यात्कवचेन रक्षाम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>ध्यान से कर्मबन्धन को शिथिल कर, चिदानन्द में निमग्न होकर, षडक्षर-न्यास से एकाग्रचित्त साधक शैव कवच द्वारा अपनी रक्षा स्थापित करे।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 6</div>
+        <div class="verse-body">
+          <div class="sanskrit">मां पातु देवोऽखिलदेवतात्मा
+संसारकूपे पतितं गभीरम्।
+तन्नाम दिव्यं वरमन्त्रमूलं
+धुनोतु मे सर्वमघं हृदिस्थम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>मैं गहरे संसार-कूप में गिरा हुआ हूँ; ऐसे मुझे समस्त देवताओं के आत्मरूप भगवान शिव रक्षा दें। उनका दिव्य नाम, जो श्रेष्ठ मंत्र का मूल है, मेरे हृदय में स्थित सभी पापों को नष्ट करे।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 7</div>
+        <div class="verse-body">
+          <div class="sanskrit">सर्वत्र मां रक्षतु विश्वमूर्तिः
+ज्योतिर्मयानन्दघनश्चिदात्मा।
+अणोरणीयानुरुशक्तिरैकः
+स ईश्वरः पातु भयादशेषात्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>जो विश्वरूप, ज्योतिर्मय, आनन्दघन, चिदात्मा, अणु से भी सूक्ष्म और अनंत शक्ति से युक्त एकमात्र ईश्वर हैं, वे मुझे हर प्रकार के भय से सर्वत्र सुरक्षित रखें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 8</div>
+        <div class="verse-body">
+          <div class="sanskrit">यो भूःस्वरूपेण बिभर्ति विश्वं
+पायात्स भूमेर्गिरिशोऽष्टमूर्तिः।
+योऽपां स्वरूपेण नृणां करोति
+सञ्जीवनं सोऽवतु मां जलेभ्यः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>जो भूमि-स्वरूप होकर संसार को धारण करते हैं, वे गिरिश मुझे पृथ्वी-संबंधी संकटों से बचाएँ। जो जल-स्वरूप होकर प्राणियों का पोषण करते हैं, वे मुझे जलजनित भय से सुरक्षित रखें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 9</div>
+        <div class="verse-body">
+          <div class="sanskrit">कल्पावसाने भुवनानि दग्ध्वा
+सर्वाणि यो नृत्यति भूरिलीलः।
+स कालरुद्रोऽवतु मां दवाग्नेः
+वात्यादिभीतेरखिलाच्च तापात्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>जो कल्पांत में समस्त लोकों को लीलारूप से संहार कर नृत्य करते हैं, वे कालरुद्र मुझे अग्नि, आंधी, भयंकर ताप और प्रचण्ड उपद्रवों से बचाएँ।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 10</div>
+        <div class="verse-body">
+          <div class="sanskrit">प्रदीप्तविद्युत्कनकावभासो
+विद्यावराभीतिकुठारपाणिः।
+चतुर्मुखस्तत्पुरुषस्त्रिनेत्रः
+प्राच्यां स्थितो रक्षतु मामजस्रम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>विद्युत और सुवर्ण के समान तेजस्वी, वर, अभय और कुठार धारण करने वाले, त्रिनेत्र, चतुर्मुख तत्पुरुष मुझे पूर्व दिशा में निरंतर रक्षा दें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 11</div>
+        <div class="verse-body">
+          <div class="sanskrit">कुठारखेटाङ्कुशपाशशूल-
+कपालढक्काक्षगुणान्दधानः।
+चतुर्मुखो नीलरुचिस्त्रिनेत्रः
+पायादघोरो दिशि दक्षिणस्याम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>कुठार, ढाल, अंकुश, पाश, शूल, कपाल, डमरु और अक्षसूत्र धारण करने वाले, नीलवर्ण, त्रिनेत्र अघोर मुझे दक्षिण दिशा में सुरक्षित रखें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 12</div>
+        <div class="verse-body">
+          <div class="sanskrit">कुन्देन्दुशङ्खस्फटिकावभासो
+वेदाक्षमालावरदाभयाङ्कः।
+त्र्यक्षश्चतुर्वक्त्र उरुप्रभावः
+सद्योजातोऽवतु मां प्रतीच्याम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>कुन्द, चन्द्र, शंख और स्फटिक के समान उज्ज्वल, वेद, अक्षसूत्र, वर और अभय धारण करने वाले, त्रिनेत्र, चतुर्वक्त्र सद्योजात मुझे पश्चिम दिशा में रक्षा दें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 13</div>
+        <div class="verse-body">
+          <div class="sanskrit">वराक्षमालाभयटङ्कहस्तः
+सरोजकिञ्जल्कसमानवर्णः।
+त्रिलोचनश्चारुचतुर्मुखो मां
+पायादुदीच्यां दिशि वामदेवः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>कमल-केसर के समान आभा वाले, वर, अक्षसूत्र, अभय और टंक धारण करने वाले, त्रिनेत्र, सुन्दर चतुर्मुख वामदेव मुझे उत्तर दिशा में सुरक्षित रखें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 14</div>
+        <div class="verse-body">
+          <div class="sanskrit">वेदाभयेष्टाङ्कुशटङ्कपाश-
+कपालढक्काक्षशूलपाणिः।
+सितद्युतिः पञ्चमुखोऽवतान्माम्
+ईशान ऊर्ध्वं परमप्रकाशः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>वेद, अभय, वर, अंकुश, टंक, पाश, कपाल, डमरु और शूल धारण करने वाले, उज्ज्वल, पंचमुख, परमप्रकाशस्वरूप ईशान मेरी ऊपर से रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 15</div>
+        <div class="verse-body">
+          <div class="sanskrit">मूर्धानमव्यान्मम चन्द्रमौलिः
+भालं ममाव्यादथ भालनेत्रः।
+नेत्रे ममाव्याद्भगनेत्रहारी
+नासां सदारक्षतु विश्वनाथः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>चन्द्रमौलि मेरे सिर की, भालनेत्र मेरे ललाट की, भगनेत्रहारी मेरे नेत्रों की और विश्वनाथ मेरी नासिका की रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 16</div>
+        <div class="verse-body">
+          <div class="sanskrit">पायाच्छ्रुती मे श्रुतिगीतकीर्तिः
+कपोलमव्यात्सततं कपाली।
+वक्त्रं सदा रक्षतु पञ्चवक्त्रो
+जिह्वां सदा रक्षतु वेदजिह्वः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>श्रुतियों में गाए जाने वाले शिव मेरे कानों की, कपाली मेरे कपोलों की, पंचवक्त्र मेरे मुख की और वेदजिह्व मेरी जिह्वा की रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 17</div>
+        <div class="verse-body">
+          <div class="sanskrit">कण्ठं गिरीशोऽवतु नीलकण्ठः
+पाणिद्वयं पातु पिनाकपाणिः।
+दोर्मूलमव्यान्मम धर्मबाहुः
+वक्षःस्थलं दक्षमखान्तकोऽव्यात्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>नीलकण्ठ मेरे कण्ठ की, पिनाकधारी शिव मेरे हाथों की, धर्मबाहु मेरे भुजामूल की और दक्षयज्ञ-विनाशक मेरे वक्षःस्थल की रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 18</div>
+        <div class="verse-body">
+          <div class="sanskrit">ममोदरं पातु गिरीन्द्रधन्वा
+मध्यं ममाव्यान्मदनान्तकारी।
+हेरम्बतातो मम पातु नाभिं
+पायात्कटिं धूर्जटिरीश्वरो मे॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>गिरीन्द्रधन्वा मेरे उदर की, मदनान्तकारी मेरे मध्यभाग की, हेरम्ब-पिता मेरी नाभि की और धूर्जटि मेरी कटि की रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 19</div>
+        <div class="verse-body">
+          <div class="sanskrit">ऊरुद्वयं पातु कुबेरमित्रो
+जानुद्वयं मे जगदीश्वरोऽव्यात्।
+जङ्घायुगं पुंगवकेतुरव्यात्
+पादौ ममाव्यात्सुरवन्द्यपादः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>कुबेरमित्र मेरे ऊरुओं की, जगदीश्वर मेरे घुटनों की, वृषभकेतु मेरी जंघाओं की और देववंद्यपाद शिव मेरे पैरों की रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 20</div>
+        <div class="verse-body">
+          <div class="sanskrit">महेश्वरः पातु दिनादियामे
+मां मध्ययामेऽवतु वामदेवः।
+त्रिलोचनः पातु तृतीययामे
+वृषध्वजः पातु दिनान्त्ययामे॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>दिन के प्रथम भाग में महेश्वर, मध्य भाग में वामदेव, तृतीय याम में त्रिलोचन और दिन के अन्तिम भाग में वृषध्वज मेरी रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 21</div>
+        <div class="verse-body">
+          <div class="sanskrit">पायान्निशादौ शशिशेखरो मां
+गङ्गाधरो रक्षतु मां निशीथे।
+गौरीपतिः पातु निशावसाने
+मृत्युंजयो रक्षतु सर्वकालम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>रात्रि के आरम्भ में शशिशेखर, मध्यरात्रि में गंगाधर, रात्रि-अंत में गौरीपति और हर समय मृत्युंजय मेरी रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 22</div>
+        <div class="verse-body">
+          <div class="sanskrit">अन्तःस्थितं रक्षतु शङ्करो मां
+स्थाणुः सदा पातु बहिःस्थितं माम्।
+तदन्तरे पातु पतिः पशूनां
+सदाशिवो रक्षतु मां समन्तात्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>भीतर स्थित मेरे चित्त की रक्षा शंकर करें, बाहर से स्थाणु मुझे सुरक्षित रखें; बीच-बीच के सभी स्तरों में पशुपति रक्षा करें और सदाशिव चारों ओर से सुरक्षा दें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 23</div>
+        <div class="verse-body">
+          <div class="sanskrit">तिष्ठन्तमव्यात्भुवनैकनाथः
+पायाद्व्रजन्तं प्रमथाधिनाथः।
+वेदान्तवेद्योऽवतु मां निषण्णं
+मामव्ययः पातु शिवः शयानम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>खड़े होने पर भुवननाथ, चलते समय प्रमथनाथ, बैठे हुए मुझे वेदान्त से ज्ञेय शिव और शयन के समय अविनाशी शिव रक्षा दें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 24</div>
+        <div class="verse-body">
+          <div class="sanskrit">मार्गेषु मां रक्षतु नीलकण्ठः
+शैलादिदुर्गेषु पुरत्रयारिः।
+अरण्यवासादिमहाप्रवासे
+पायान्मृगव्याध उदारशक्तिः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>मार्ग में नीलकण्ठ, पर्वत या दुर्गम स्थानों में त्रिपुरारि, वनवास या दूर-प्रवास में महान् शक्ति वाले मृगव्याधरूप शिव मेरी रक्षा करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 25</div>
+        <div class="verse-body">
+          <div class="sanskrit">कल्पान्तकाटोपपटुप्रकोपः
+स्फुटाट्टहासोच्चलिताण्डकोशः।
+घोरारिसेनार्णवदुर्निवार-
+महाभयाद्रक्षतु वीरभद्रः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>कल्पांत के प्रचण्ड वेग जैसे उग्र, जिनके अट्टहास से ब्रह्माण्ड कांप उठे, ऐसे वीरभद्र मुझे शत्रु-संघ, युद्ध, भीषण आक्रमण और महान् भय से बचाएँ।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 26</div>
+        <div class="verse-body">
+          <div class="sanskrit">पत्त्यश्वमातङ्गघटावरूथ-
+सहस्रलक्षायुतकोटिभीषणम्।
+अक्षौहिणीनां शतमाततायिनां
+छिन्द्यान्मृडो घोरकुठारधारया॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>पदाति, अश्व, हाथी, सेना और असंख्य आक्रामक शक्तियों से उत्पन्न भीषण भय को मृड शिव अपने भयंकर कुठार की धार से छिन्न-भिन्न करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">श्लोक 27</div>
+        <div class="verse-body">
+          <div class="sanskrit">निहन्तु दस्यून् प्रलयानलार्चिः
+ज्वलत्त्रिशूलं त्रिपुरान्तकस्य।
+शार्दूलसिंहर्यक्षवृकादिहिंस्रान्
+सन्त्रासयत्वीशधनुः पिनाकः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>त्रिपुरान्तक शिव का प्रलयाग्नि-जैसा ज्वलंत त्रिशूल दुष्टों का नाश करे, और पिनाक धनुष सिंह, व्याघ्र, भेड़िये आदि हिंसक भयावहताओं को दूर भगाए।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">आपद्-निवारण प्रार्थना</div>
+        <div class="verse-body">
+          <div class="sanskrit">दुःस्वप्नदुःशकुनदुर्गतिदौर्मनस्य-
+दुर्भिक्षदुर्व्यसनदुःसहदुर्यशांसि।
+उत्पाततापविषभीतिमसद्ग्रहातीं
+व्याधींश्च नाशयतु मे जगतामधीशः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>जगत् के स्वामी शिव मेरे दुःस्वप्न, अशुभ संकेत, दुर्भाग्य, मानसिक क्लेश, दारिद्र्य, दुर्व्यसन, अपयश, उत्पात, ताप, विषभय, दुष्प्रभाव और रोगों का नाश करें।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">दीर्घ प्रार्थना</div>
+        <div class="verse-body">
+          <div class="sanskrit">ॐ नमो भगवते सदाशिवाय
+सकलतत्त्वात्मकाय
+सर्वमन्त्रस्वरूपाय
+सर्वयन्त्राधिष्ठिताय
+सर्वतन्त्रस्वरूपाय
+सर्वतत्त्वविदूराय
+ब्रह्मरुद्रावतारिणे नीलकण्ठाय
+पार्वतीमनोहरप्रियाय
+सोमसूर्याग्निलोचनाय
+भस्मोद्धूलितविग्रहाय
+महामणिमुकुटधारणाय
+माणिक्यभूषणाय
+सृष्टिस्थितिप्रलयकालरौद्रावताराय
+दक्षाध्वरध्वंसकाय
+महाकालभेदनाय
+मूलधारैकनिलयाय
+तत्त्वातीताय
+गङ्गाधराय
+सर्वदेवादिदेवाय
+षडाश्रयाय
+वेदान्तसाराय
+त्रिवर्गसाधनाय
+अनन्तकोटिब्रह्माण्डनायकाय
+प्रणवस्वरूपाय
+चिदाकाशाय
+सकललोकैककर्त्रे
+सकललोकैकभर्त्रे
+सकललोकैकसंहर्त्रे
+सकललोकैकगुरवे
+सकललोकैकसाक्षिणे
+सकलनिगमगुह्याय
+सकलवेदान्तपारगाय
+सकललोकैकवरप्रदाय
+सकललोकैकशङ्कराय
+सकलदुरितार्तिभञ्जनाय
+सकलजगदभयंकराय
+शशाङ्कशेखराय
+निराकाराय
+निराभासाय
+निरामयाय
+निर्मलाय
+निष्कलङ्काय
+निष्कामाय
+निष्प्रपञ्चाय
+निस्सङ्गाय
+निर्द्वन्द्वाय
+निरञ्जनाय
+नित्यशुद्धबुद्धमुक्तपरिपूर्णसच्चिदानन्दाद्वयाय
+परमशान्तस्वरूपाय
+तेजोरूपाय
+जय जय रुद्र महारुद्र महाभैरव कालभैरव
+कपालमालाधर खट्वाङ्गचर्मखड्गधर
+पाशाङ्कुशडमरुशूलचापबाणगदाशक्तितोमरमुसलभुशुण्डीमुद्गरपरिघशतघ्नीचक्राद्यायुधभीषणाकार
+सहस्रमुख दंष्ट्राकरालवदन विकटाट्टहास
+नागेन्द्रकुण्डल नागेन्द्रहार नागेन्द्रवलय नागेन्द्रचर्मधर
+मृत्युञ्जय त्र्यम्बक त्रिपुरान्तक विश्वरूप विरूपाक्ष विश्वेश्वर वृषभवाहन
+सर्वतोमुख मां रक्ष रक्ष
+ज्वल ज्वल प्रज्वल प्रज्वल
+महामृत्युभयं शमय शमय
+अपमृत्युभयं नाशय नाशय
+रोगभयं उत्सादय उत्सादय
+विषसर्पभयं शमय शमय
+चोरान्मारय मारय
+मम शत्रूनुच्चाटय उच्चाटय
+त्रिशूलेन विदारय विदारय
+कुठारेण भिन्धि भिन्धि
+खड्गेन छिन्धि छिन्धि
+खट्वाङ्गेन विपोथय विपोथय
+मम पापं शोधय शोधय
+मुसलेन निष्पेषय निष्पेषय
+बाणैः सन्ताडय सन्ताडय
+यक्षरक्षांसि भीषय भीषय
+अशेषभूतान् विद्रावय विद्रावय
+कूष्माण्डभूतवेतालमारीगणब्रह्मराक्षसान् सन्त्रासय सन्त्रासय
+ममाभयं कुरु कुरु
+नरकमहाभयान्मामुद्धर उद्धर
+वित्रस्तं मामाश्वासय आश्वासय
+अमृतकटाक्षवीक्षणेन मां आलोकय आलोकय
+सञ्जीवय सञ्जीवय
+क्षुत्तृष्णार्तं मां आप्यायय आप्यायय
+दुःखातुरं मामानन्दय आनन्दय
+शिवकवचेन मामाच्छादय आच्छादय
+हर हर मृत्युञ्जय त्र्यम्बक सदाशिव परमशिव नमस्ते नमस्ते नमस्ते नमः॥</div>
+          <div class="meaning">
+            <span class="section-tag">भावार्थ</span>
+            यह विस्तृत प्रार्थना सदाशिव को समस्त तत्त्वों, मंत्रों, लोकों और रक्षाशक्ति के अधिष्ठाता रूप में नमस्कार करती है। इसमें साधक रोग, भय, विष, शत्रु, दुष्प्रभाव, मानसिक क्लेश और अकाल-मृत्यु से रक्षा मांगते हुए अंततः शिवकवच में आवरण, अमृत-दृष्टि, उत्साह, शांति और आनंद की याचना करता है।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-break">
+      <h2>फलश्रुति</h2>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 1</div>
+        <div class="verse-body">
+          <div class="sanskrit">इत्येतत्कवचं शैवं वरदं व्याहृतं मया।
+सर्वबाधाप्रशमनं रहस्यं सर्वदेहिनाम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>इस प्रकार यह वरदायक शैव कवच कहा गया। यह सब देहधारियों के लिए गोपनीय और विविध बाधाओं का शमन करने वाला है।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 2</div>
+        <div class="verse-body">
+          <div class="sanskrit">यः सदा धारयेन्मर्त्यः शैवं कवचमुत्तमम्।
+न तस्य जायते क्वापि भयं शम्भोरनुग्रहात्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>जो मनुष्य इस उत्तम शैव कवच को धारण करता है, उसे शिवकृपा से किसी भी स्थान पर भय नहीं होता।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 3</div>
+        <div class="verse-body">
+          <div class="sanskrit">क्षीणायुर्मृत्युमापन्नो महारोगहतोऽपि वा।
+सद्यः सुखमवाप्नोति दीर्घमायुश्च विन्दति॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>जिसकी आयु क्षीण हो, जो मृत्यु-संकट में हो या बड़े रोग से पीड़ित हो, वह भी शिवकृपा से राहत और दीर्घायु का फल पा सकता है।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 4</div>
+        <div class="verse-body">
+          <div class="sanskrit">सर्वदारिद्र्यशमनं सौमङ्गल्यविवर्धनम्।
+यो धत्ते कवचं शैवं स देवैरपि पूज्यते॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>यह कवच दारिद्र्य-शमन और सौभाग्य-वृद्धि करने वाला कहा गया है; जो इसे धारण करता है, वह देवताओं के लिए भी सम्माननीय बनता है।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 5</div>
+        <div class="verse-body">
+          <div class="sanskrit">महापातकसंघातैर्मुच्यते चोपपातकैः।
+देहान्ते शिवमाप्नोति शिववर्मानुभावतः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>शिववर्म के प्रभाव से साधक महापातक और उपपातक से मुक्त होता है और अंततः शिवपद को प्राप्त करता है।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 6</div>
+        <div class="verse-body">
+          <div class="sanskrit">त्वमपि श्रद्धया वत्स शैवं कवचमुत्तमम्।
+धारयस्व मया दत्तं सद्यः श्रेयो ह्यवाप्स्यसि॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>हे वत्स, तुम भी इस उत्तम शैव कवच को श्रद्धा से धारण करो; इससे शीघ्र ही कल्याण प्राप्त होगा।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 7</div>
+        <div class="verse-body">
+          <div class="sanskrit">सूत उवाच।
+इत्युक्त्वा ऋषभो योगी तस्मै पार्थिवसूनवे।
+ददौ शङ्खं महारावं खड्गं चारिनिषूदनम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>सूतजी कहते हैं: ऐसा कहकर ऋषभ योगी ने उस राजपुत्र को महान् घोष वाला शंख और शत्रुनाशक खड्ग प्रदान किया।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 8</div>
+        <div class="verse-body">
+          <div class="sanskrit">पुनश्च भस्म संमन्त्र्य तदङ्गं सर्वतोऽस्पृशत्।
+गजानां षट्सहस्रस्य द्विगुणं च बलं ददौ॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>फिर मंत्रसिद्ध भस्म से उसके अंगों का स्पर्श कर उसे अत्यंत महान् बल का आशीर्वाद दिया गया।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 9</div>
+        <div class="verse-body">
+          <div class="sanskrit">भस्मप्रभावात्संप्राप्य बलैश्वर्यधृतिस्मृतिः।
+स राजपुत्रः शुशुभे शरदर्क इव श्रिया॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>भस्म के प्रभाव से बल, ऐश्वर्य, धैर्य और स्मृति पाकर वह राजपुत्र शरद्-ऋतु के सूर्य की तरह प्रकाशित हुआ।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 10</div>
+        <div class="verse-body">
+          <div class="sanskrit">तमाह प्राञ्जलिं भूयः स योगी राजनन्दनम्।
+एष खड्गो मया दत्तस्तपोमन्त्रानुभावतः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>फिर उस योगी ने हाथ जोड़कर खड़े राजनन्दन से कहा: यह खड्ग तप और मंत्र के प्रभाव से दिया गया है।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 11</div>
+        <div class="verse-body">
+          <div class="sanskrit">शितधारमिमं खड्गं यस्मै दर्शयसि स्फुटम्।
+स सद्यो म्रियते शत्रुः साक्षान्मृत्युरपि स्वयम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>इस तीक्ष्णधारी खड्ग का दर्शन भर भी शत्रु के लिए विनाशकारी सिद्ध होगा।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 12</div>
+        <div class="verse-body">
+          <div class="sanskrit">अस्य शङ्खस्य निह्रादं ये शृण्वन्ति तवाहिताः।
+ते मूर्छिताः पतिष्यन्ति न्यस्तशस्त्रा विचेतनाः॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>इस शंख का नाद सुनकर विरोधी शस्त्र छोड़कर मूर्छित हो जाएँगे।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 13</div>
+        <div class="verse-body">
+          <div class="sanskrit">खड्गशङ्खाविमौ दिव्यौ परसैन्यविनाशिनौ।
+आत्मसैन्यस्वपक्षाणां शौर्यतेजोविवर्धनौ॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>यह दिव्य खड्ग और शंख शत्रुबल को नष्ट करने वाले तथा अपने पक्ष के साहस और तेज को बढ़ाने वाले हैं।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 14</div>
+        <div class="verse-body">
+          <div class="sanskrit">एतयोश्च प्रभावेन शैवेन कवचेन च।
+द्विषट्सहस्रनागानां बलेन महतापि च॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>इन दोनों के प्रभाव, शैव कवच की शक्ति और महान् बल के सहारे विजय सुनिश्चित होती है।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 15</div>
+        <div class="verse-body">
+          <div class="sanskrit">भस्मधारणसामर्थ्याच्छत्रुसैन्यं विजेष्यसि।
+प्राप्य सिंहासनं पैत्र्यं गोप्तासि पृथिवीमिमाम्॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>भस्मधारण और कवच की शक्ति से शत्रुसैन्य पर विजय पाकर साधक या नायक अपने धर्मसम्मत स्थान की रक्षा कर सकेगा।</div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no">फलश्रुति 16</div>
+        <div class="verse-body">
+          <div class="sanskrit">इति भद्रायुषं सम्यगनुशास्य समातृकम्।
+ताभ्यां सम्पूजितः सोऽथ योगी स्वैरगतिर्ययौ॥</div>
+          <div class="meaning"><span class="section-tag">भावार्थ</span>इस प्रकार उचित उपदेश देकर और सम्मान पाकर वह योगी अपनी स्वतंत्र गति से वहाँ से प्रस्थान कर गया।</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>अनुभव के लिए एक सरल आन्तरिक भाव</h2>
+      <div class="panel">
+        <p>पाठ करते समय यह सूक्ष्म भावना उपयोगी हो सकती है: “मैं अकेला नहीं हूँ; मेरे भीतर और चारों ओर शिव की जागरूक, करुणामयी, निर्भय उपस्थिति है। मेरे भय, अवसाद, असुरक्षा और मानसिक अशांति पर शिव-ज्योति का आवरण फैल रहा है। मैं रक्षण के साथ-साथ शुद्धि और समर्पण भी स्वीकार कर रहा/रही हूँ।”</p>
+        <p>यदि चाहें तो हर मुख्य खंड के बाद कुछ क्षण रुककर ॐ नमः शिवाय का मानसिक जप करें। इससे पाठ यांत्रिक नहीं रहता और भावना जीवित रहती है।</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>समापन</h2>
+      <div class="closing">
+        <p><strong>समापन प्रार्थना</strong>: “हे शिव, पाठ में जो त्रुटि हुई हो, उसे क्षमा करें। मेरे भीतर विवेक, शांति, निर्भयता और भक्ति स्थिर करें। मेरा जीवन आपके स्मरण से मंगलमय हो।”</p>
+        <p class="small">इस पुस्तिका का संस्कृत पाठ स्कन्दपुराण ब्रह्मोत्तरखण्ड के शिवकवच के वैदिक-विज्ञानम् पाठान्तर के अनुसार संयोजित किया गया है। हिन्दी भावार्थ साधना-सुलभ, संक्षिप्त और अर्थप्रधान शैली में प्रस्तुत है।</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

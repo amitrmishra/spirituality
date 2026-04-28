@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>शिव सुवर्णमाला स्तुति</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    :root {
+      --ink: #231814;
+      --accent: #8d3b12;
+      --accent-soft: #f4e1d3;
+      --border: #d8c2b5;
+      --paper: #fffaf5;
+      --muted: #6d554c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Devanagari", "Devanagari Sangam MN", "Kohinoor Devanagari", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #fff5e8 0%, rgba(255, 245, 232, 0) 36%),
+        linear-gradient(180deg, #fffdfb 0%, var(--paper) 100%);
+      line-height: 1.65;
+      font-size: 13.5pt;
+      padding: 0;
+    }
+
+    .cover {
+      min-height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18mm 10mm;
+      page-break-after: always;
+    }
+
+    .cover-mark {
+      font-size: 18pt;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 18mm;
+    }
+
+    h1 {
+      font-size: 30pt;
+      line-height: 1.2;
+      margin: 0 0 10pt;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 15pt;
+      color: var(--muted);
+      margin-bottom: 22pt;
+    }
+
+    .cover-box {
+      max-width: 145mm;
+      border: 1.5pt solid var(--border);
+      border-radius: 18pt;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 18pt 22pt;
+    }
+
+    .cover-box p {
+      margin: 0;
+    }
+
+    .section-break {
+      page-break-before: always;
+    }
+
+    h2 {
+      font-size: 18pt;
+      color: var(--accent);
+      border-bottom: 1pt solid var(--border);
+      padding-bottom: 6pt;
+      margin: 0 0 12pt;
+    }
+
+    .guide-grid {
+      display: block;
+    }
+
+    .guide-section {
+      margin-bottom: 18pt;
+      break-inside: avoid;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1pt solid var(--border);
+      border-radius: 14pt;
+      padding: 12pt 14pt 10pt;
+    }
+
+    .guide-section ul {
+      margin: 0;
+      padding-left: 18pt;
+    }
+
+    .guide-section li {
+      margin: 0 0 8pt;
+    }
+
+    .guide-section li:last-child {
+      margin-bottom: 0;
+    }
+
+    .verses-header {
+      margin-bottom: 16pt;
+    }
+
+    .note {
+      font-size: 11.5pt;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border-left: 3pt solid var(--accent);
+      padding: 10pt 12pt;
+      border-radius: 8pt;
+      margin-bottom: 16pt;
+    }
+
+    .verse {
+      display: flex;
+      gap: 12pt;
+      margin-bottom: 14pt;
+      padding: 12pt 12pt 10pt;
+      border-radius: 14pt;
+      border: 1pt solid var(--border);
+      background: rgba(255, 255, 255, 0.84);
+      break-inside: avoid;
+    }
+
+    .verse-number {
+      min-width: 42pt;
+      height: 42pt;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5pt;
+      font-weight: 700;
+      padding: 4pt;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .verse-body {
+      flex: 1;
+    }
+
+    .sanskrit {
+      font-size: 15pt;
+      line-height: 1.8;
+      margin-bottom: 8pt;
+      font-weight: 600;
+    }
+
+    .meaning {
+      font-size: 12.5pt;
+      color: #3c2d28;
+    }
+
+    .closing {
+      margin-top: 20pt;
+      padding-top: 10pt;
+      text-align: center;
+      font-size: 14pt;
+      color: var(--accent);
+    }
+
+    @media print {
+      .cover,
+      .guide-section,
+      .verse {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="cover-mark">ॐ नमः शिवाय</div>
+    <h1>शिव सुवर्णमाला स्तुति</h1>
+    <div class="subtitle">संस्कृत पाठ, हिन्दी भावार्थ और पारायण-मार्गदर्शिका</div>
+    <div class="cover-box">
+      <p>शिवोपासना के लिए एक संक्षिप्त, उपयोगी और सुव्यवस्थित पाठ-पुस्तिका</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section-break">
+      <h2>पारायण-मार्गदर्शिका</h2>
+      <div class="guide-grid">
+        
+    <section class="guide-section">
+      <h2>सरल विनियोग</h2>
+      <ul>
+        <li>ॐ अस्य श्रीशिवसुवर्णमालास्तोत्रस्य श्रीआदिशङ्करभगवत्पाद ऋषिः, श्रीसाम्बसदाशिवो देवता, शिवानुग्रहप्राप्त्यर्थम्, अन्तःकरणशुद्ध्यर्थम्, भक्तिस्थैर्यसिद्ध्यर्थम् च पाठे विनियोगः।</li><li>यदि आप संक्षिप्त रूप रखना चाहें, तो इतना संकल्प भी पर्याप्त है: &quot;मैं भगवान साम्ब-सदाशिव की कृपा, अन्तःकरण-शुद्धि और स्थिर भक्ति के लिए इस स्तुति का श्रद्धापूर्वक पाठ करता/करती हूँ।&quot;</li>
+      </ul>
+    </section>
+    
+    <section class="guide-section">
+      <h2>पाठ की प्रक्रिया</h2>
+      <ul>
+        <li>स्वच्छ होकर, शांत स्थान में, पूर्व या उत्तर की ओर मुख करके बैठें। संभव हो तो दीपक, जल और शिवलिंग, शिव-पार्वती या ॐ-चिह्न रखें।</li><li>कुछ क्षण गहरी श्वास लें। मन को समेटकर 3, 5 या 11 बार &quot;ॐ नमः शिवाय&quot; जपें।</li><li>विनियोग या संकल्प बोलें। फिर भगवान शिव को करुणामूर्ति, ज्ञानस्वरूप और आश्रयदाता रूप में स्मरण करें।</li><li>स्तुति का पाठ स्पष्ट उच्चारण, मध्यम गति और अर्थ-भावना के साथ करें। यदि समय कम हो तो एकाग्र होकर एक बार पाठ भी पर्याप्त है।</li><li>समापन पर नमस्कार, क्षमा-प्रार्थना और कुछ क्षण मौन ध्यान करें। चाहें तो अंत में &quot;ॐ नमः शिवाय&quot; या &quot;हर हर महादेव&quot; कहें।</li>
+      </ul>
+    </section>
+    
+    <section class="guide-section">
+      <h2>स्थान</h2>
+      <ul>
+        <li>घर का स्वच्छ पूजा-स्थल सर्वश्रेष्ठ है, पर कोई भी शांत, शुद्ध और व्यवधानरहित स्थान उपयुक्त है।</li><li>नियमितता के लिए एक निश्चित आसन और निश्चित स्थान रखना साधना को गहरा करता है।</li>
+      </ul>
+    </section>
+    
+    <section class="guide-section">
+      <h2>समय</h2>
+      <ul>
+        <li>ब्रह्ममुहूर्त, प्रातःकाल, संध्या और रात्रि-शयन से पहले का समय विशेष अनुकूल माना जाता है।</li><li>सोमवार, प्रदोष, मासिक शिवरात्रि और महाशिवरात्रि पर इसका पाठ विशेष भाव से किया जा सकता है।</li><li>फिर भी, सबसे महत्वपूर्ण बात समय की पवित्रता से अधिक मन की एकाग्रता और नियमितता है।</li>
+      </ul>
+    </section>
+    
+    <section class="guide-section">
+      <h2>मनःस्थिति</h2>
+      <ul>
+        <li>शरणागति, नम्रता और आंतरिक शुद्धि की इच्छा लेकर बैठें।</li><li>फल-लालसा से अधिक ईश्वर-निकटता, विवेक, धैर्य और दया की भावना रखें।</li><li>यदि मन अशांत हो, तो पाठ को ही मन-स्थिर करने का साधन मानें; पूर्ण मानसिक शांति होने की प्रतीक्षा आवश्यक नहीं है।</li>
+      </ul>
+    </section>
+    
+    <section class="guide-section">
+      <h2>भावना</h2>
+      <ul>
+        <li>हर श्लोक में यह अनुभव करें कि आप शिव के चरणों में शरण ले रहे हैं।</li><li>शिव को केवल वरदाता नहीं, बल्कि अंतःकरण को शुद्ध करने वाले गुरु, रक्षक और करुणामय पिता के रूप में देखें।</li><li>स्तुति के भाव में श्रद्धा, विनय, आभार और आत्मसमर्पण प्रमुख रखें।</li>
+      </ul>
+    </section>
+    
+    <section class="guide-section">
+      <h2>पाठ-नोट</h2>
+      <ul>
+        <li>यह स्तुति वर्णमाला-क्रम पर आधारित है और अ से क्ष तक बढ़ती है। कुछ दुर्लभ वर्णों के स्थान पर परंपरानुसार विकल्प-रूप प्रयुक्त होते हैं।</li><li>ङ और ञ के स्थलों पर प्रायः ज्ञ से आरम्भ होने वाले पद मिलते हैं; यह इस स्तोत्र की प्रचलित पाठ-परंपरा का हिस्सा है।</li><li>अनुस्वार और विसर्ग वाले स्थलों पर सन्धि के कारण आरम्भिक रूप जैसे अन्तः... और अस्तो... दिखाई देते हैं; इन्हें अक्षर-क्रम का ही अंश समझें।</li>
+      </ul>
+    </section>
+    
+      </div>
+    </section>
+
+    <section class="section-break">
+      <div class="verses-header">
+        <h2>संस्कृत पाठ एवं हिन्दी भावार्थ</h2>
+        <div class="note">इस पुस्तिका में स्तोत्र-पाठ sanskritdocuments.org पर उपलब्ध सुवर्णमालास्तुतिः के पाठ के आधार पर प्रस्तुत किया गया है। विभिन्न परंपराओं या प्रकाशनों में सूक्ष्म पाठभेद मिल सकते हैं।</div>
+      </div>
+      
+    <article class="verse">
+      <div class="verse-number">१</div>
+      <div class="verse-body">
+        <div class="sanskrit">अथ कथमपि मद्रसनां त्वद्गुणलेशैर्विशोधयामि विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १॥</div>
+        <div class="meaning">हे प्रभो, मैं अपनी जिह्वा को आपके गुणों के थोड़े से स्मरण से भी पवित्र करने का प्रयास करता/करती हूँ; आपके चरणों की शरण ही मेरा आश्रय है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२</div>
+      <div class="verse-body">
+        <div class="sanskrit">आखण्डलमदखण्डनपण्डित तण्डुप्रिय चण्डीश विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २॥</div>
+        <div class="meaning">हे इन्द्र के गर्व का खण्डन करने वाले, ताण्डवप्रिय और चण्डीश्वर-वन्दित प्रभो, मैं आपके चरणों की शरण लेता/लेती हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३</div>
+      <div class="verse-body">
+        <div class="sanskrit">इभचर्माम्बर शम्बररिपुवपुरपहरणोज्ज्वलनयन विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३॥</div>
+        <div class="meaning">हे गजचर्म-वसनधारी, कामदेव के तेज को हर लेने वाली ज्वलन्त दृष्टि से युक्त प्रभो, मैं आपकी शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४</div>
+      <div class="verse-body">
+        <div class="sanskrit">ईश गिरीश नरेश परेश महेश बिलेशयभूषण भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४॥</div>
+        <div class="meaning">हे ईश, गिरीश, नरेश, परेश और महेश; नागाभूषणधारी प्रभो, मैं आपके चरणों की शरण ग्रहण करता/करती हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">५</div>
+      <div class="verse-body">
+        <div class="sanskrit">उमया दिव्यसुमङ्गलविग्रहयालिङ्गितवामाङ्ग विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ५॥</div>
+        <div class="meaning">हे विभो, जिनके वामाङ्ग में दिव्य-मङ्गलमयी उमा विराजित हैं, मैं आपके चरणों में शरण लेता/लेती हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">६</div>
+      <div class="verse-body">
+        <div class="sanskrit">ऊरीकुरु मामज्ञमनाथं दूरीकुरु मे दुरितं भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ६॥</div>
+        <div class="meaning">हे प्रभो, मुझे जो अज्ञानी और अनाथ-सा हूँ, अपनाइए और मेरे दोषों व पापों को दूर कीजिए।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">७</div>
+      <div class="verse-body">
+        <div class="sanskrit">ऋषिवरमानसहंस चराचरजननस्थितिलयकारण भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ७॥</div>
+        <div class="meaning">हे महर्षियों के मानस-सरवर के हंस, और समस्त चराचर जगत की उत्पत्ति, स्थिति और लय के कारण प्रभो, मैं आपकी शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">८</div>
+      <div class="verse-body">
+        <div class="sanskrit">ॠक्षाधीशकिरीट महोक्षारूढ विधृतरुद्राक्ष विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ८॥</div>
+        <div class="meaning">हे ऋक्षाधीश अर्थात् चन्द्र को मुकुटरूप से धारण करने वाले, महान् वृषभ पर आरूढ़ और रुद्राक्षधारी प्रभो, मैं आपके चरणों की शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">९</div>
+      <div class="verse-body">
+        <div class="sanskrit">ऌवर्णद्वन्द्वमवृन्तसुकुसुममिवाङ्घ्रौ तवार्पयामि विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ९॥</div>
+        <div class="meaning">हे विभो, मैं शब्दरूप अल्प पुष्पों की यह माला आपके चरणों में अर्पित करता/करती हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१०</div>
+      <div class="verse-body">
+        <div class="sanskrit">एकं सदिति श्रुत्या त्वमेव सदसीत्युपास्महे मृड भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १०॥</div>
+        <div class="meaning">हे मृड, श्रुति जिस एक सत्य का उपदेश करती है, हम आपको ही उसी परम सत् रूप में उपासते हैं।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">११</div>
+      <div class="verse-body">
+        <div class="sanskrit">ऐक्यं निजभक्तेभ्यो वितरसि विश्वम्भरोऽत्र साक्षी भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ११॥</div>
+        <div class="meaning">हे प्रभो, आप अपने भक्तों को अपने साथ ऐक्य का अनुभव कराते हैं; स्वयं विश्वम्भर ही इसके साक्षी हैं।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१२</div>
+      <div class="verse-body">
+        <div class="sanskrit">ओमिति तव निर्देष्ट्री मायास्माकं मृडोपकर्त्री भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १२॥</div>
+        <div class="meaning">हे मृड, `ॐ` ही आपको सूचित करने वाली और हमारी साधना में उपकार करने वाली महामन्त्ररूप शक्ति है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१३</div>
+      <div class="verse-body">
+        <div class="sanskrit">औदास्यं स्फुटयति विषयेषु दिगम्बरता च तवैव विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १३॥</div>
+        <div class="meaning">हे विभो, आपकी दिगम्बरता संसार-विषयों के प्रति पूर्ण वैराग्य और उदासीनता का प्रकाश करती है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१४</div>
+      <div class="verse-body">
+        <div class="sanskrit">अन्तःकरणविशुद्धिं भक्तिं च त्वयि सतीं प्रदेहि विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १४॥</div>
+        <div class="meaning">हे विभो, मेरे अंतःकरण को शुद्ध कीजिए और अपने प्रति सच्ची, स्थिर भक्ति प्रदान कीजिए।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१५</div>
+      <div class="verse-body">
+        <div class="sanskrit">अस्तोपाधिसमस्तव्यस्तै रूपैर्जगन्मयोऽसि विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १५॥</div>
+        <div class="meaning">हे विभो, सब उपाधियों से परे होते हुए भी आप विविध रूपों में समस्त जगत में व्याप्त हैं।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१६</div>
+      <div class="verse-body">
+        <div class="sanskrit">करुणावरुणालय मयि दास उदासस्तवोचितो न हि भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १६॥</div>
+        <div class="meaning">हे करुणासागर, मैं आपका अल्पज्ञ दास आपकी यथोचित स्तुति में समर्थ नहीं हूँ; फिर भी आपकी शरण ही मेरा सहारा है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१७</div>
+      <div class="verse-body">
+        <div class="sanskrit">खलसहवासं विघटय घटय सतामेव सङ्गमनिशं भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १७॥</div>
+        <div class="meaning">हे प्रभो, दुष्ट-संग को मुझसे दूर कीजिए और सदा सज्जनों का संग प्रदान कीजिए।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१८</div>
+      <div class="verse-body">
+        <div class="sanskrit">गरलं जगदुपकृतये गिलितं भवता समोऽस्ति कोऽत्र विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १८॥</div>
+        <div class="meaning">हे विभो, जगत के उपकार के लिए आपने विष पान किया; आपके समान उपकारी और कौन है?</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">१९</div>
+      <div class="verse-body">
+        <div class="sanskrit">घनसारगौरगात्र प्रचुरजटाजूटबद्धगङ्ग विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ १९॥</div>
+        <div class="meaning">हे गौरवर्ण, विशाल जटाजूट में गंगा को धारण करने वाले प्रभो, मैं आपकी शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२०</div>
+      <div class="verse-body">
+        <div class="sanskrit">ज्ञप्तिः सर्वशरीरेष्वखण्डिता या विभाति सा त्वं भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २०॥</div>
+        <div class="meaning">हे प्रभो, सब शरीरों में जो अखण्ड चैतन्य-प्रकाश प्रकट होता है, वही आप हैं।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२१</div>
+      <div class="verse-body">
+        <div class="sanskrit">चपलं मम हृदयकपिं विषयद्रुचरं दृढं बधान विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २१॥</div>
+        <div class="meaning">हे विभो, विषय-वृक्षों पर कूदते मेरे चंचल मनरूपी कपि को दृढ़तापूर्वक बाँध दीजिए।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२२</div>
+      <div class="verse-body">
+        <div class="sanskrit">छाया स्थाणोरपि तव तापं नमतां हरत्यहो शिव भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २२॥</div>
+        <div class="meaning">हे शिव, आपकी छाया मात्र भी नम्रतापूर्वक झुकने वालों का संताप हर लेती है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२३</div>
+      <div class="verse-body">
+        <div class="sanskrit">जय कैलासनिवास प्रमथगणाधीश भूसुरार्चित भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २३॥</div>
+        <div class="meaning">हे कैलासवासी, प्रमथगणों के अधीश्वर और देव-ऋषियों द्वारा पूजित प्रभो, आपकी जय हो।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२४</div>
+      <div class="verse-body">
+        <div class="sanskrit">झणुतकझिङ्किणुझणुतत्किटतकशब्दैर्नटसि महानट भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २४॥</div>
+        <div class="meaning">हे महान नटराज, दिव्य ताल-नाद के बीच आपका परम नृत्य समस्त जगत को पवित्र करता है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२५</div>
+      <div class="verse-body">
+        <div class="sanskrit">ज्ञानं विक्षेपावृतिरहितं कुरु मे गुरुस्त्वमेव विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २५॥</div>
+        <div class="meaning">हे विभो, आप ही मेरे गुरु हैं; मुझे ऐसा ज्ञान दीजिए जो विक्षेप और आवरण से रहित हो।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२६</div>
+      <div class="verse-body">
+        <div class="sanskrit">टङ्कारस्तव धनुषो दलयति हृदयं द्विषामशनिरिव भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २६॥</div>
+        <div class="meaning">हे प्रभो, आपके धनुष की टंकार शत्रुओं के हृदय को वज्र की तरह विदीर्ण कर देती है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२७</div>
+      <div class="verse-body">
+        <div class="sanskrit">ठाकृतिरिव तव माया बहिरन्तः शून्यरूपिणी खलु भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २७॥</div>
+        <div class="meaning">हे प्रभो, आपकी माया `ठ` की आकृति के समान बाहर और भीतर से रिक्त, अंततः शून्यरूप और असार प्रतीत होती है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२८</div>
+      <div class="verse-body">
+        <div class="sanskrit">डम्बरमम्बुरुहामपि दलयत्यनघं त्वदङ्घ्रियुगलं भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २८॥</div>
+        <div class="meaning">हे निष्पाप प्रभो, आपके चरणकमल की महिमा साधारण कमलों का भी गर्व हर लेती है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">२९</div>
+      <div class="verse-body">
+        <div class="sanskrit">ढक्काक्षसूत्रशूलद्रुहिणकरोटीसमुल्लसत्कर भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ २९॥</div>
+        <div class="meaning">हे प्रभो, जिनके करों में डमरु, अक्षसूत्र, शूल और ब्रह्मकपाल शोभित हैं, मैं आपकी शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३०</div>
+      <div class="verse-body">
+        <div class="sanskrit">णाकारगर्भिणी चेच्छुभदा ते शरगतिर्नृणामिह भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३०॥</div>
+        <div class="meaning">हे प्रभो, आपकी शरणागति मनुष्यों के लिए शुभदायिनी है; वह भीतर से मंगल का बीज धारण करती है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३१</div>
+      <div class="verse-body">
+        <div class="sanskrit">तव मन्वतिसञ्जपतः सद्यस्तरति नरो हि भवाब्धिं भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३१॥</div>
+        <div class="meaning">हे प्रभो, जो मनुष्य आपके मन्त्र का जप करता है, वह शीघ्र ही भवसागर को पार कर जाता है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३२</div>
+      <div class="verse-body">
+        <div class="sanskrit">थूत्कारस्तस्य मुखे भूयात्ते नाम नास्ति यस्य विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३२॥</div>
+        <div class="meaning">हे विभो, जिसके मुख पर आपका नाम नहीं है, उसका वचन मानो निष्फल और तिरस्कारयोग्य ही है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३३</div>
+      <div class="verse-body">
+        <div class="sanskrit">दयनीयश्च दयालुः कोऽस्ति मदन्यस्त्वदन्य इह वद भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३३॥</div>
+        <div class="meaning">हे प्रभो, मुझ जैसा दयनीय और आप जैसे दयालु इस जगत में और कौन है? अतः आपकी शरण ही उचित है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३४</div>
+      <div class="verse-body">
+        <div class="sanskrit">धर्मस्थापनदक्ष त्र्यक्ष गुरो दक्षयज्ञशिक्षक भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३४॥</div>
+        <div class="meaning">हे धर्मस्थापन में कुशल, त्रिनेत्रधारी गुरु, और दक्षयज्ञ से धर्म का बोध कराने वाले प्रभो, मैं आपकी शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३५</div>
+      <div class="verse-body">
+        <div class="sanskrit">ननु ताडितोऽसि धनुषा लुब्धधिया त्वं पुरा नरेण विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३५॥</div>
+        <div class="meaning">हे विभो, पूर्वकाल में भी आप अज्ञानवश एक व्याध द्वारा आहत हुए, फिर भी कृपालु बने रहे; यही आपकी करुणा है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३६</div>
+      <div class="verse-body">
+        <div class="sanskrit">परिमातुं तव मूर्तिं नालमजस्तत्परात्परोऽसि विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३६॥</div>
+        <div class="meaning">हे विभो, ब्रह्मा भी आपकी महिमा को पूर्णतः नहीं माप सकते, क्योंकि आप परम से भी परे हैं।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३७</div>
+      <div class="verse-body">
+        <div class="sanskrit">फलमिह नृतया जनुषस्त्वत्पदसेवा सनातनेश विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३७॥</div>
+        <div class="meaning">हे सनातनेश, इस जन्म का सच्चा फल आपके चरणों की सेवा और स्मरण ही है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३८</div>
+      <div class="verse-body">
+        <div class="sanskrit">बलमारोग्यं चायुस्त्वद्गुणरुचितां चिरं प्रदेहि विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३८॥</div>
+        <div class="meaning">हे विभो, मुझे बल, आरोग्य, दीर्घायु और आपके गुणों में रुचि रखने वाला जीवन दीजिए।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">३९</div>
+      <div class="verse-body">
+        <div class="sanskrit">भगवन् भर्ग भयापह भूतपते भूतिभूषिताङ्ग विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ३९॥</div>
+        <div class="meaning">हे भगवन्, भय को हरने वाले, भूतों के स्वामी और विभूति से भूषित अंगों वाले प्रभो, मैं आपकी शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४०</div>
+      <div class="verse-body">
+        <div class="sanskrit">महिमा तव न हि माति श्रुतिषु हिमानीधरात्मजाधव भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४०॥</div>
+        <div class="meaning">हे पार्वतीपति, आपकी महिमा श्रुतियों में भी पूर्णतः समा नहीं सकती।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४१</div>
+      <div class="verse-body">
+        <div class="sanskrit">यमनियमादिभिरङ्गैर्यमिनो हृदये भजन्ति स त्वं भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४१॥</div>
+        <div class="meaning">हे प्रभो, यम-नियम आदि साधनों से युक्त योगी अपने हृदय में आपका ही ध्यान करते हैं।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४२</div>
+      <div class="verse-body">
+        <div class="sanskrit">रज्जावहिरिव शुक्तौ रजतमिव त्वयि जगन्ति भान्ति विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४२॥</div>
+        <div class="meaning">हे विभो, जैसे रस्सी में सर्प और सीपी में रजत का भ्रम होता है, वैसे ही यह जगत आपमें प्रकट होता है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४३</div>
+      <div class="verse-body">
+        <div class="sanskrit">लब्ध्वा भवत्प्रसादाच्चक्रं विधुरवति लोकमखिलं भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४३॥</div>
+        <div class="meaning">हे प्रभो, आपके प्रसाद से विष्णु ने चक्र प्राप्त कर समस्त लोकों की रक्षा की; आपकी कृपा ही सबकी आधारशक्ति है।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४४</div>
+      <div class="verse-body">
+        <div class="sanskrit">वसुधातद्धरतच्छयरथमौर्वीशरपराकृतासुर भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४४॥</div>
+        <div class="meaning">हे प्रभो, आपने त्रिपुर-विनाश में पृथ्वी को रथ, पर्वत को धनुष, नाग को मौर्वी और बाणादि आयुध बनाकर असुरों का संहार किया।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४५</div>
+      <div class="verse-body">
+        <div class="sanskrit">शर्व देव सर्वोत्तम सर्वद दुर्वृत्तगर्वहरण विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४५॥</div>
+        <div class="meaning">हे शर्व, देवों में श्रेष्ठ, सबको देने वाले और दुष्टों का गर्व हरने वाले प्रभो, मैं आपकी शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४६</div>
+      <div class="verse-body">
+        <div class="sanskrit">षड्रिपुषडूर्मिषड्विकारहर सन्मुख षण्मुखजनक विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४६॥</div>
+        <div class="meaning">हे विभो, छह शत्रुओं, छह ऊर्मियों और छह विकारों को हरने वाले, षण्मुख कार्तिकेय के पिता, मैं आपकी शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४७</div>
+      <div class="verse-body">
+        <div class="sanskrit">सत्यं ज्ञानमनन्तं ब्रह्मेत्येतल्लक्षणलक्षित भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४७॥</div>
+        <div class="meaning">हे प्रभो, आप सत्य, ज्ञान और अनन्त ब्रह्म के लक्षणों से युक्त स्वरूप हैं।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४८</div>
+      <div class="verse-body">
+        <div class="sanskrit">हाहाहूहूमुखसुरगायकगीतापदानपद्य विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४८॥</div>
+        <div class="meaning">हे विभो, देवगण जिनकी स्तुति गीत, पद और पद्य के रूप में करते हैं, मैं आपके चरणों की शरण में हूँ।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">४९</div>
+      <div class="verse-body">
+        <div class="sanskrit">ळादिर्न हि प्रयोगस्तदन्तमिह मङ्गळं सदाऽस्तु विभो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ४९॥</div>
+        <div class="meaning">हे विभो, इस दुर्लभ वर्ण के साथ भी यह प्रार्थना केवल मंगल की कामना ही करती है; सदा शुभ ही हो।</div>
+      </div>
+    </article>
+    
+    <article class="verse">
+      <div class="verse-number">५०</div>
+      <div class="verse-body">
+        <div class="sanskrit">क्षणमिव दिवसान्नेष्यति त्वत्पदसेवाक्षणोत्सुकः शिव भो ।<br>साम्ब सदाशिव शम्भो शङ्कर शरणं मे तव चरणयुगम् ॥ ५०॥</div>
+        <div class="meaning">हे शिव, जो आपके चरण-सेवा के एक क्षण के लिए भी उत्सुक रहता है, उसके लिए दिन क्षण के समान बीत जाते हैं।</div>
+      </div>
+    </article>
+    
+      <div class="closing">॥ इति श्रीमत्परमहंसपरिव्राजकाचार्यश्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीशङ्करभगवतः कृतौ सुवर्णमालास्तुतिः सम्पूर्णा ॥</div>
+    </section>
+  </main>
+</body>
+</html>
