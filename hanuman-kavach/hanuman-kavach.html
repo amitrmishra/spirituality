@@ -4,22 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>श्री पञ्चमुखी हनुमत् कवचम्</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Rozha+One&family=Tillana:wght@400;500;600;700&family=Sahitya:wght@400;700&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Eczar:wght@400;500;600&family=Mukta:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #fff7f4;
       --paper: #fffdfb;
-      --ink: #8b0f14;
+      --ink: #5d0a0d;
       --muted: #a03a3a;
       --accent: #c31921;
       --accent-dark: #6d0b10;
       --accent-soft: #fde4e1;
       --border: #efb5b0;
       --gold: #d8891b;
+      --gold-soft: rgba(216, 137, 27, 0.55);
+      /* Distinct font roles */
+      --font-cover-title: "Yatra One", "Noto Serif Devanagari", serif;
+      --font-cover-mantra: "Yatra One", "Tillana", "Noto Serif Devanagari", serif;
+      --font-cover-subtitle: "Sahitya", "Tiro Devanagari Hindi", serif;
+      --font-h2: "Rozha One", "Noto Serif Devanagari", serif;
+      --font-h3: "Sahitya", "Noto Serif Devanagari", serif;
+      --font-verse-title: "Rozha One", "Noto Serif Devanagari", serif;
+      --font-section-tag: "Sahitya", "Noto Serif Devanagari", serif;
+      --font-sanskrit: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+      --font-lead: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+      --font-hindi-body: "Tiro Devanagari Hindi", "Noto Serif Devanagari", "Eczar", serif;
+      --font-card-title: "Sahitya", "Noto Serif Devanagari", serif;
+      --font-small: "Mukta", "Noto Serif Devanagari", sans-serif;
+      --font-closing: "Yatra One", "Tillana", "Noto Serif Devanagari", serif;
     }
 
     @page {
       size: A4;
-      margin: 15mm 14mm 15mm 14mm;
+      margin: 16mm 14mm 16mm 14mm;
     }
 
     * {
@@ -33,9 +51,9 @@
         radial-gradient(circle at bottom right, rgba(216, 137, 27, 0.10), transparent 24%),
         linear-gradient(180deg, #fff8f5 0%, #fff1ed 100%);
       color: var(--ink);
-      font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", serif;
-      font-size: 13.5px;
-      line-height: 1.65;
+      font-family: var(--font-hindi-body);
+      font-size: 14.8px;
+      line-height: 1.78;
     }
 
     .page {
@@ -58,12 +76,14 @@
 
     .cover-mantra {
       display: inline-block;
-      padding: 8px 16px;
+      padding: 9px 22px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 15px;
+      font-family: var(--font-cover-mantra);
+      font-weight: 400;
+      font-size: 17px;
+      letter-spacing: 0.4px;
       border: 1px solid var(--border);
     }
 
@@ -87,45 +107,62 @@
 
     h1 {
       margin: 0;
-      font-size: 34px;
-      line-height: 1.2;
+      font-family: var(--font-cover-title);
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1.25;
       color: var(--accent-dark);
       letter-spacing: 0.3px;
+      text-shadow: 0 2px 0 rgba(216, 137, 27, 0.18);
     }
 
     .subtitle {
-      font-size: 18px;
+      font-family: var(--font-cover-subtitle);
+      font-weight: 400;
+      font-size: 19px;
       color: var(--muted);
+      letter-spacing: 0.4px;
     }
 
     .cover-note {
       max-width: 650px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       border-radius: 20px;
-      background: rgba(255, 253, 251, 0.84);
+      background: rgba(255, 253, 251, 0.88);
       border: 1px solid var(--border);
+      font-family: var(--font-hindi-body);
     }
 
     h2 {
       margin: 28px 0 10px;
-      font-size: 22px;
+      font-family: var(--font-h2);
+      font-weight: 400;
+      font-size: 25px;
       color: var(--accent);
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
+      letter-spacing: 0.3px;
     }
 
     h3 {
       margin: 0 0 8px;
-      font-size: 16px;
+      font-family: var(--font-h3);
+      font-weight: 700;
+      font-size: 17px;
       color: var(--accent-dark);
+      letter-spacing: 0.2px;
     }
 
     p {
       margin: 8px 0;
+      font-size: 1.02em;
     }
 
     .lead {
       color: var(--muted);
+      font-family: var(--font-lead);
+      font-style: italic;
+      font-size: 14.5px;
     }
 
     .panel {
@@ -157,6 +194,15 @@
       display: block;
       margin-bottom: 4px;
       color: var(--accent);
+      font-family: var(--font-card-title);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .panel strong {
+      font-family: var(--font-card-title);
+      color: var(--accent-dark);
     }
 
     ol {
@@ -166,6 +212,7 @@
 
     li {
       margin-bottom: 6px;
+      line-height: 1.75;
     }
 
     .verse-card {
@@ -181,10 +228,24 @@
     .verse-no {
       background: linear-gradient(90deg, var(--accent-dark), var(--accent));
       color: #fff8f4;
-      padding: 8px 14px;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.3px;
+      padding: 10px 14px;
+      font-family: var(--font-verse-title);
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .verse-no img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
     .verse-body {
@@ -201,41 +262,135 @@
       background: #fff9f8;
       border-right: 1px solid var(--border);
       white-space: pre-line;
-      font-size: 15px;
+      font-family: var(--font-sanskrit);
+      font-size: 16px;
       color: var(--accent-dark);
+      line-height: 1.82;
     }
 
     .meaning {
       color: var(--ink);
+      font-family: var(--font-hindi-body);
+      font-size: 15.2px;
+      line-height: 1.82;
     }
 
     .section-tag {
       display: inline-block;
       margin-bottom: 6px;
       color: var(--accent);
+      font-family: var(--font-section-tag);
       font-weight: 700;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      font-size: 13px;
+      letter-spacing: 0.7px;
+    }
+
+    /* Section banner with image next to heading */
+    .section-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 28px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      break-after: avoid-page;
+      page-break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      border: 0;
+      padding: 0;
+      flex: 1;
+    }
+
+    .phalshruti-title {
+      font-family: var(--font-closing);
+      font-size: 29px;
+      letter-spacing: 0.35px;
+      color: var(--accent-dark);
+    }
+
+    .phalshruti-section .verse-no {
+      font-family: var(--font-closing);
+      font-size: 17px;
+      letter-spacing: 0.35px;
+    }
+
+    .section-banner .banner-img {
+      width: 92px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid var(--gold-soft);
+      flex-shrink: 0;
+      box-shadow: 0 5px 14px rgba(109, 11, 16, 0.18);
+    }
+
+    /* Closing-art image */
+    .closing-art {
+      display: block;
+      margin: 12px auto 6px;
+      width: 220px;
+      max-width: 60%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid var(--gold-soft);
+      box-shadow: 0 6px 18px rgba(109, 11, 16, 0.18);
+    }
+
+    /* Page-break controls — keep blocks together where possible */
+    .panel,
+    .guide-card,
+    .meta-item,
+    .verse-card,
+    .closing {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    h2, h3 {
+      break-after: avoid-page;
+      page-break-after: avoid;
+    }
+
+    .lead {
+      break-before: avoid-page;
+      page-break-before: avoid;
     }
 
     .closing {
       margin-top: 24px;
-      padding: 18px;
+      padding: 22px 22px 18px;
       border-radius: 18px;
-      background: linear-gradient(180deg, rgba(195, 25, 33, 0.08), rgba(216, 137, 27, 0.05));
+      background: linear-gradient(180deg, rgba(195, 25, 33, 0.10), rgba(216, 137, 27, 0.06));
       border: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-hindi-body);
+    }
+
+    .closing strong {
+      font-family: var(--font-closing);
+      font-weight: 400;
+      font-size: 22px;
+      color: var(--accent-dark);
+      letter-spacing: 0.5px;
     }
 
     .small {
+      font-family: var(--font-small);
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.6;
     }
 
     .source-note {
       margin-top: 20px;
+      font-family: var(--font-small);
       font-size: 11.5px;
       color: var(--muted);
+      line-height: 1.55;
     }
 
     .page-break {
@@ -267,7 +422,7 @@
     <section class="cover">
       <div class="cover-mantra">ॐ श्री हनुमते नमः</div>
       <div class="cover-art">
-        <img src="panchmukhi-hanuman-cover.jpg" alt="पञ्चमुखी हनुमान">
+        <img src="panchmukhi-hanuman-cover.png" alt="पञ्चमुखी हनुमान">
       </div>
       <h1>श्री पञ्चमुखी हनुमत् कवचम्</h1>
       <div class="subtitle">संस्कृत पाठ, हिन्दी भावार्थ और पाठ-मार्गदर्शिका</div>
@@ -277,8 +432,11 @@
       </div>
     </section>
 
-    <section>
-      <h2>ग्रंथ-विवरण</h2>
+    <section class="phalshruti-section">
+      <div class="section-banner">
+        <img src="images/03.jpeg" class="banner-img" alt="पञ्चमुखी हनुमान">
+        <h2>ग्रंथ-विवरण</h2>
+      </div>
       <p class="lead">पञ्चमुखी हनुमान कवच में श्रीहनुमान की पाँच मुखों वाली रक्षात्मक, उग्र और करुणामयी शक्ति का ध्यान कराया जाता है। इसमें वानर, नरसिंह, गरुड़, वराह और हयग्रीव रूपों की स्मृति द्वारा शत्रु, भय, विष, रोग, अवरोध और अदृश्य बाधाओं से रक्षा का भाव जाग्रत किया जाता है।</p>
       <div class="meta-grid">
         <div class="meta-item">
@@ -295,15 +453,19 @@
         </div>
         <div class="meta-item">
           <strong>देवता</strong>
-          पञ्चमुखवीर हनुमान
+          पञ्चमुखविराट् हनुमान
         </div>
         <div class="meta-item">
-          <strong>बीजम्</strong>
-          ह्रीं / हनुमानिति
+          <strong>दिग्बन्ध-बीजपद्धति</strong>
+          ह्रीं बीजम्, श्रीं शक्तिः
         </div>
         <div class="meta-item">
-          <strong>शक्ति / कीलक</strong>
-          श्रीं / वायुपुत्र इति शक्ति, अञ्जनासुत इति कीलक
+          <strong>कीलक / कवच / अस्त्र</strong>
+          क्रौं कीलकम्, क्रूं कवचम्, क्रैं अस्त्राय फट्
+        </div>
+        <div class="meta-item">
+          <strong>जप-विनियोग परम्परा</strong>
+          हनुमान् इति बीजम्, वायुपुत्र इति शक्तिः, अञ्जनीसुत इति कीलकम्
         </div>
       </div>
       <div class="panel">
@@ -311,10 +473,17 @@
         <p>श्रीरामदूत हनुमत्प्रसाद-सिद्ध्यर्थे, सर्वरक्षा, भय-निवारण, रोग-शमन, विष-नाश, मनोबल-वृद्धि तथा भक्तिस्थैर्यप्राप्त्यर्थे जपे विनियोगः॥</p>
         <p class="small">अर्थ: यह पाठ केवल बाहरी संकट-निवारण के लिए नहीं, बल्कि साहस, संयम, विवेक और श्रीराम-भक्ति को दृढ़ करने के लिए भी किया जाता है।</p>
       </div>
+      <div class="panel">
+        <p><strong>पाठ-परम्परा सम्बन्धी टिप्पणी</strong></p>
+        <p>पञ्चमुख हनुमत्कवच के प्रचलित पाठ में एक प्रारम्भिक <em>दिग्बन्ध-न्यास</em> परम्परा और एक अलग <em>जप-विनियोग</em> परम्परा साथ-साथ मिलती हैं। इस पुस्तिका में दोनों को अलग-अलग स्पष्ट किया गया है, ताकि साधक को वे परस्पर-विरोधी न लगें।</p>
+      </div>
     </section>
 
     <section>
-      <h2>पाठ से पहले की तैयारी</h2>
+      <div class="section-banner">
+        <img src="images/36.jpeg" class="banner-img" alt="पञ्चमुखी हनुमान — तैयारी">
+        <h2>पाठ से पहले की तैयारी</h2>
+      </div>
       <div class="guidance-grid">
         <div class="guide-card">
           <strong>स्थान</strong>
@@ -329,38 +498,56 @@
           भय, क्रोध या उतावलेपन के स्थान पर शरणागति, साहस और सेवा-भाव रखें। हनुमानजी को केवल बल के देव नहीं, बल्कि रामदूत, ज्ञानमूर्ति और करुणारक्षक रूप में देखें।
         </div>
         <div class="guide-card">
+          <strong>संकल्प</strong>
+          संकल्प सरल रखें: “मेरे भीतर निर्भयता, स्थिरता, शुद्ध बुद्धि, आरोग्य और श्रीराम-भक्ति जागृत हो।” यदि किसी रोग, भय या संकट के लिए पाठ कर रहे हों, तो उसे शांत और सात्त्विक भाषा में मन ही मन जोड़ें।
+        </div>
+        <div class="guide-card">
+          <strong>न्यास का प्रयोजन</strong>
+          न्यास का भाव यह है कि हनुमानजी की शक्ति को अपने हाथों, हृदय, मस्तक और नेत्रों पर प्रतिष्ठित किया जाए। यदि पूरा न्यास न कर सकें, तो श्रद्धा से उसका श्रवण-पाठ भी पर्याप्त है।
+        </div>
+        <div class="guide-card">
           <strong>सरल आरम्भ</strong>
           तीन, पाँच या ग्यारह बार “ॐ श्री हनुमते नमः” या “श्रीराम जय राम जय जय राम” जपकर मन को स्थिर करें।
         </div>
       </div>
       <div class="panel">
-        <h3>संक्षिप्त पाठ-विधि</h3>
+        <h3>गृह-पाठ विधि</h3>
         <ol>
           <li>स्वच्छ होकर आसन पर पूर्व या उत्तराभिमुख बैठें।</li>
-          <li>दीप या मानसिक नमस्कार के साथ श्रीराम-परिवार और हनुमानजी का स्मरण करें।</li>
-          <li>विनियोग, करन्यास, हृदयादि न्यास और ध्यानम् का पाठ करें।</li>
-          <li>मुख्य कवच के मन्त्रों को स्पष्ट उच्चारण और श्रद्धा के साथ पढ़ें।</li>
-          <li>अंत में अपनी प्रार्थना, क्षमा-याचना और मंगलकामना करें।</li>
+          <li>दीप, जल या केवल करबद्ध नमस्कार के साथ श्रीराम-परिवार और पञ्चमुखी हनुमान का आवाहन करें।</li>
+          <li>तीन या ग्यारह बार मूल नाम-जप करके श्वास और मन को सम करें।</li>
+          <li>संक्षिप्त विनियोग बोलें; फिर करन्यास और हृदयादि-न्यास करें।</li>
+          <li>ध्यान-श्लोक पढ़ते समय पाँच मुखों को पाँच रक्षात्मक शक्तियों के रूप में देखें: साहस, भय-नाश, विष-निवारण, स्थैर्य और ज्ञान।</li>
+          <li>मुख्य कवच-मन्त्रों का पाठ स्पष्ट, मध्यम गति और बिना जल्दबाज़ी के करें।</li>
+          <li>उग्र मन्त्रों का भाव बाहरी हिंसा नहीं, बल्कि विघ्न-निवारण, अन्तःशुद्धि और रक्षा के रूप में रखें।</li>
+          <li>अंत में समापन प्रार्थना, अपने परिवार और समस्त प्राणियों के मंगल की कामना, तथा श्रीराम-नाम का स्मरण करें।</li>
         </ol>
+      </div>
+      <div class="panel">
+        <h3>समय और नियम</h3>
+        <p>मंगलवार, शनिवार, प्रातःकाल और संध्या समय विशेष अनुकूल माने जाते हैं; परन्तु किसी भी दिन श्रद्धा से किया गया पाठ फलदायी माना जाता है। संकट-काल में 11, 21 या 40 दिनों का नियमित संकल्प लिया जा सकता है। यदि समय कम हो, तो नमस्कार, न्यास, ध्यानम्, पाँच मुख-मन्त्र और समापन-प्रार्थना का संक्षिप्त क्रम भी अपनाया जा सकता है।</p>
       </div>
     </section>
 
     <section class="page-break">
-      <h2>न्यास, ध्यान और प्रारम्भिक अंश</h2>
+      <div class="section-banner">
+        <img src="images/05.jpeg" class="banner-img" alt="पञ्चमुखी हनुमान — ध्यान">
+        <h2>न्यास, ध्यान और प्रारम्भिक अंश</h2>
+      </div>
 
       <div class="verse-card">
-        <div class="verse-no">आरम्भिक नमस्कार</div>
+        <div class="verse-no"><img src="images/39.jpeg" alt="">आरम्भिक नमस्कार</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ श्री पञ्चवदनायाञ्जनेयाय नमः॥</div>
           <div class="meaning">
-            <span class="section-tag">अर्थ</span>
+            <span class="section-tag">भावार्थ</span>
             मैं पाँच मुखों वाले आञ्जनेय श्रीहनुमान को नमस्कार करता/करती हूँ, जिनमें बल, रक्षा, ज्ञान और भक्तिभाव का समन्वय है।
           </div>
         </div>
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">ऋष्यादि-न्यास</div>
+        <div class="verse-no"><img src="images/32.jpeg" alt="">ऋष्यादि-न्यास</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ अस्य श्री पञ्चमुखहनुमन्मन्त्रस्य ब्रह्मा ऋषिः।
 गायत्रीछन्दः।
@@ -379,25 +566,25 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">करन्यासः</div>
+        <div class="verse-no"><img src="images/23.jpeg" alt="">करन्यासः</div>
         <div class="verse-body">
-          <div class="sanskrit">ॐ अञ्जनासुताय अङ्गुष्ठाभ्यां नमः।
+          <div class="sanskrit">ॐ अञ्जनीसुताय अङ्गुष्ठाभ्यां नमः।
 ॐ रुद्रमूर्तये तर्जनीभ्यां नमः।
 ॐ वायुपुत्राय मध्यमाभ्यां नमः।
 ॐ अग्निगर्भाय अनामिकाभ्यां नमः।
 ॐ रामदूताय कनिष्ठिकाभ्यां नमः।
 ॐ पञ्चमुखहनुमते करतलकरपृष्ठाभ्यां नमः॥</div>
           <div class="meaning">
-            <span class="section-tag">अर्थ</span>
+            <span class="section-tag">भावार्थ</span>
             करन्यास से साधक अपने हाथों को हनुमानजी की शक्ति का माध्यम मानता है, ताकि आगे का जप, प्रार्थना और पूजन हनुमत्स्मरण से संपन्न हो।
           </div>
         </div>
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">हृदयादि-न्यास</div>
+        <div class="verse-no"><img src="images/24.jpeg" alt="">हृदयादि-न्यास</div>
         <div class="verse-body">
-          <div class="sanskrit">ॐ अञ्जनासुताय हृदयाय नमः।
+          <div class="sanskrit">ॐ अञ्जनीसुताय हृदयाय नमः।
 ॐ रुद्रमूर्तये शिरसे स्वाहा।
 ॐ वायुपुत्राय शिखायै वषट्।
 ॐ अग्निगर्भाय कवचाय हुं।
@@ -405,14 +592,14 @@
 ॐ पञ्चमुखहनुमते अस्त्राय फट्।
 पञ्चमुखहनुमते स्वाहा॥</div>
           <div class="meaning">
-            <span class="section-tag">अर्थ</span>
+            <span class="section-tag">भावार्थ</span>
             हृदय, मस्तक, शिखा, नेत्र और समस्त शरीर पर रक्षात्मक स्मृति स्थापित की जाती है, ताकि साधक का अंतःकरण और बाह्य जीवन दोनों संरक्षित हों।
           </div>
         </div>
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">ध्यानम् 1</div>
+        <div class="verse-no"><img src="images/18.jpeg" alt="">ध्यानम् 1</div>
         <div class="verse-body">
           <div class="sanskrit">अथ ध्यानं प्रवक्ष्यामि शृणु सर्वाङ्गसुन्दरि।
 यत्कृतं देवदेवेन ध्यानं हनुमतः प्रियं॥ १॥
@@ -421,13 +608,13 @@
 बाहुभिर्दशभिर्युक्तं सर्वकामार्थसिद्धिदम्॥ २॥</div>
           <div class="meaning">
             <span class="section-tag">भावार्थ</span>
-            अब प्रिय हनुमत्-ध्यान कहा जा रहा है। पाँच मुखों, अनेक नेत्रों और दस भुजाओं वाले महाशक्तिशाली हनुमानजी समस्त शुभ कामनाओं को सिद्ध करने वाले माने गए हैं।
+            अब प्रिय हनुमत्-ध्यान कहा जा रहा है। पाँच मुखों, पन्द्रह नेत्रों और दस भुजाओं वाले महाशक्तिशाली हनुमानजी समस्त शुभ कामनाओं को सिद्ध करने वाले माने गए हैं।
           </div>
         </div>
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">ध्यानम् 2</div>
+        <div class="verse-no"><img src="images/25.jpeg" alt="">ध्यानम् 2</div>
         <div class="verse-body">
           <div class="sanskrit">पूर्वं तु वानरं वक्त्रं कोटिसूर्यसमप्रभम्।
 दंष्ट्राकरालवदनं भृकुटीकुटिलेक्षणम्॥ ३॥
@@ -445,7 +632,7 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">ध्यानम् 3</div>
+        <div class="verse-no"><img src="images/26.jpeg" alt="">ध्यानम् 3</div>
         <div class="verse-body">
           <div class="sanskrit">उत्तरं सौकरं वक्त्रं कृष्णं दीप्तं नभोपमम्।
 पातालसिंहवेतालज्वररोगादिकृन्तनम्॥ ६॥
@@ -453,16 +640,17 @@
 ऊर्ध्वं हयाननं घोरं दानवान्तकरं परम्।
 येन वक्त्रेण विप्रेन्द्र तारकाख्यं महासुरम्॥ ७॥
 
-जघान शरणं तत्स्यात्सर्वशत्रुहरं परम्॥ ८॥</div>
+जघान शरणं तत्स्यात्सर्वशत्रुहरं परम्।
+ध्यात्वा पञ्चमुखं रुद्रं हनुमन्तं दयानिधिम्॥ ८॥</div>
           <div class="meaning">
             <span class="section-tag">भावार्थ</span>
-            उत्तरमुख वराहरूप रोग, ज्वर और अधोमुखी कष्टों का नाश करता है, जबकि ऊर्ध्वमुख हयग्रीवरूप दानवी और तमोगुणी शक्तियों को समाप्त कर ज्ञानमय संरक्षण देता है।
+            उत्तरमुख वराहरूप रोग, ज्वर और अधोमुखी कष्टों का नाश करता है, जबकि ऊर्ध्वमुख हयग्रीवरूप दानवी और तमोगुणी शक्तियों को समाप्त कर ज्ञानमय संरक्षण देता है। अंत में साधक को दयानिधि, रौद्र-रक्षात्मक पञ्चमुख हनुमान का ध्यान करके शरण ग्रहण करने का संकेत दिया गया है।
           </div>
         </div>
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">ध्यानम् 4</div>
+        <div class="verse-no"><img src="images/27.jpeg" alt="">ध्यानम् 4</div>
         <div class="verse-body">
           <div class="sanskrit">खड्गं त्रिशूलं खट्वाङ्गं पाशमङ्कुशपर्वतम्।
 मुष्टिं कौमोदकीं वृक्षं धारयन्तं कमण्डलुम्॥ ९॥
@@ -474,24 +662,56 @@
 दिव्यमाल्याम्बरधरं दिव्यगन्धानुलेपनम्॥ ११॥</div>
           <div class="meaning">
             <span class="section-tag">भावार्थ</span>
-            अनेक आयुध धारण किए हुए, तेजस्वी, सर्वाभरणभूषित और सर्वदिशा में दृष्टि रखने वाले पञ्चमुखी हनुमान की उपासना साधक के भीतर निर्भयता और जाग्रत शक्ति उत्पन्न करती है।
+            अनेक आयुध धारण किए हुए, तेजस्वी, सर्वाभरणभूषित और सर्वदिशा में दृष्टि रखने वाले पञ्चमुखी हनुमान की उपासना साधक के भीतर निर्भयता और जाग्रत शक्ति उत्पन्न करती है। विभिन्न पाठों में आयुध-गणना में हल्का पाठभेद मिलता है, पर रक्षात्मक भाव एक ही रहता है।
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no"><img src="images/35.jpeg" alt="">ध्यानम् 5</div>
+        <div class="verse-body">
+          <div class="sanskrit">सर्वाश्चर्यमयं देवं हनुमद्विश्वतोमुखम्।
+पञ्चास्यमच्युतमनेकविचित्रवर्ण-
+वक्त्रं शशाङ्कशिखरं कपिराजवर्यम्।
+पीताम्बरादिमुकुटैरुपशोभिताङ्गं
+पिङ्गाक्षमाद्यमनिशं मनसा स्मरामि॥ १२॥
+
+मर्कटेशं महोत्साहं सर्वशत्रुहरं परम्।
+शत्रुं संहर मां रक्ष श्रीमन्नापदमुद्धर॥ १३॥
+
+हरिमर्कट मर्कट मन्त्रमिदं
+परिलिख्यति लिख्यति वामतले।
+यदि नश्यति नश्यति शत्रुकुलं
+यदि मुञ्चति मुञ्चति वामलता॥ १४॥</div>
+          <div class="meaning">
+            <span class="section-tag">भावार्थ</span>
+            यहाँ पञ्चमुखी हनुमान को अद्भुत, सर्वदिशा में मुख वाले, पीताम्बरधारी और शत्रुनाशक रक्षक रूप में स्मरण किया गया है। चौदहवें श्लोक का भाव तांत्रिक-रक्षात्मक है; गृह-पाठ में इसे विघ्नों के क्षय और रक्षा-संकल्प के रूप में समझना उचित है।
           </div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>मुख्य कवच-मन्त्र</h2>
+      <div class="section-banner">
+        <img src="images/40.jpeg" class="banner-img" alt="पञ्चमुखी हनुमान — कवच">
+        <h2>मुख्य कवच-मन्त्र</h2>
+      </div>
+
+      <div class="panel">
+        <p><strong>पाठभेद-नोट</strong></p>
+        <p>मुख-मन्त्रों और बीजाक्षरों के विस्तृत रूप अलग-अलग पुस्तकों में थोड़ा भिन्न मिलते हैं। नीचे का पाठ प्रचलित <em>सुदर्शनसंहिता</em>-आधारित क्रम के अनुसार रखा गया है; साधक अपनी गुरु-परम्परा का पाठ मिलने पर उसे प्राथमिकता दे सकता है।</p>
+      </div>
 
       <div class="verse-card">
-        <div class="verse-no">मूल मन्त्र-विनियोग</div>
+        <div class="verse-no"><img src="images/38.jpeg" alt="">मूल मन्त्र-विनियोग</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ श्रीरामदूतायाञ्जनेयाय वायुपुत्राय महाबलपराक्रमाय
 सीतादुःखनिवारणाय लङ्कादहनकारणाय महाबलप्रचण्डाय
-फाल्गुनसखाय सकलब्रह्माण्डविश्वरूपाय
-सप्तसमुद्रनिर्लङ्घनाय पिङ्गलनयनायामितविक्रमाय
+फाल्गुनसखाय कोलाहलसकलब्रह्माण्डविश्वरूपाय
+सप्तसमुद्रनिर्लङ्घनाय पिङ्गलनयनाय अमितविक्रमाय
+सूर्यबिम्बफलसेवनाय दुष्टनिवारणाय दृष्टिनिरालङ्कृताय
 सञ्जीविनी-सञ्जीविताङ्गद-लक्ष्मण-महाकपिसैन्यप्राणदाय
-दशकण्ठविध्वंसनाय रामेष्टाय सीतासहितरामवरप्रदाय
+दशकण्ठविध्वंसनाय रामेष्टाय महाफाल्गुनसखाय सीतासहितरामवरप्रदाय
 षट्प्रयोगागम पञ्चमुखवीरहनुमन्मन्त्रजपे विनियोगः॥</div>
           <div class="meaning">
             <span class="section-tag">भावार्थ</span>
@@ -501,7 +721,7 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">उग्र रक्षात्मक जप</div>
+        <div class="verse-no"><img src="images/28.jpeg" alt="">उग्र रक्षात्मक जप</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ हरिमर्कटमर्कटाय बंबंबंबंबं वौषट् स्वाहा।
 ॐ हरिमर्कटमर्कटाय फंफंफंफंफं फट् स्वाहा।
@@ -509,14 +729,14 @@
 ॐ हरिमर्कटमर्कटाय लुंलुंलुंलुंलुं आकर्षितसकलसम्पत्कराय स्वाहा।
 ॐ हरिमर्कटमर्कटाय धन्धन्धन्धन्धं शत्रुस्तम्भनाय स्वाहा॥</div>
           <div class="meaning">
-            <span class="section-tag">अर्थ</span>
+            <span class="section-tag">भावार्थ</span>
             इन मन्त्रों का भाव बाह्य हिंसा नहीं, बल्कि शत्रुतापूर्ण प्रवृत्तियों, विघ्नों, भय, बाधा और नकारात्मक प्रभावों को रोकना, हटाना और साधक को स्थिर रखना है।
           </div>
         </div>
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">पूर्व-कपिमुख</div>
+        <div class="verse-no"><img src="images/09.jpeg" alt="">पूर्व-कपिमुख</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ नमो भगवते पञ्चवदनाय पूर्वकपिमुखाय
 सकलशत्रुसंहारकाय स्वाहा॥
@@ -531,7 +751,7 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">दक्षिण-नरसिंहमुख</div>
+        <div class="verse-no"><img src="images/11.jpeg" alt="">दक्षिण-नरसिंहमुख</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ नमो भगवते पञ्चवदनाय दक्षिणमुखाय करालवदनाय
 नरसिंहाय सकलभूतप्रमथनाय स्वाहा॥
@@ -546,7 +766,7 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">पश्चिम-गरुड़मुख</div>
+        <div class="verse-no"><img src="images/04.jpeg" alt="">पश्चिम-गरुड़मुख</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ नमो भगवते पञ्चवदनाय पश्चिममुखाय गरुडाननाय
 सकलविषहराय स्वाहा॥
@@ -561,7 +781,7 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">उत्तर-वराहमुख</div>
+        <div class="verse-no"><img src="images/12.jpeg" alt="">उत्तर-वराहमुख</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ नमो भगवते पञ्चवदनायोत्तरमुखाय आदिवराहाय
 सकलसम्पत्कराय स्वाहा॥
@@ -571,17 +791,18 @@
           <div class="meaning">
             <span class="section-tag">भावार्थ</span>
             उत्तरमुख वराहरूप अधोगति से ऊपर उठाने, रोग-निवारण, स्थैर्य, भूमि-संबंधी सुरक्षा और जीवन में समृद्धि के आह्वान का रूप है।
+            <p class="small" style="margin-top:6px;">पाठान्तर-नोट: इस मन्त्रांश में वराहमुख के साथ <em>नृसिंहाय</em> और <em>नीलकण्ठमूर्तये</em> का संयुक्त आह्वान भी कुछ संस्करणों में मिलता है; यह पञ्चमुख की सम्मिलित रक्षात्मक शक्ति का बोध कराने वाला पाठभेद माना जाता है।</p>
           </div>
         </div>
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">ऊर्ध्व-हयग्रीवमुख</div>
+        <div class="verse-no"><img src="images/19.jpeg" alt="">ऊर्ध्व-हयग्रीवमुख</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ नमो भगवते पञ्चवदनायोर्ध्वमुखाय हयग्रीवाय
 सकलजनवशङ्कराय स्वाहा॥
 
-ॐ उर्ध्वमुखाय हयग्रीवाय रुंरुंरुंरुंरुं रुद्रमूर्तये
+ॐ ऊर्ध्वमुखाय हयग्रीवाय रुंरुंरुंरुंरुं रुद्रमूर्तये
 सकलप्रयोजननिर्वाहकाय स्वाहा॥</div>
           <div class="meaning">
             <span class="section-tag">भावार्थ</span>
@@ -591,7 +812,7 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">समग्र संरक्षण</div>
+        <div class="verse-no"><img src="images/34.jpeg" alt="">समग्र संरक्षण</div>
         <div class="verse-body">
           <div class="sanskrit">ॐ अञ्जनासुताय वायुपुत्राय महाबलाय सीताशोकनिवारणाय
 श्रीरामचन्द्रकृपापादुकाय महावीर्यप्रमथनाय ब्रह्माण्डनाथाय
@@ -607,11 +828,158 @@
       </div>
     </section>
 
-    <section>
-      <h2>फलश्रुति और पाठ-फल</h2>
+    <section class="page-break">
+      <div class="section-banner">
+        <img src="images/41.jpeg" class="banner-img" alt="पञ्चमुख-स्वरूप">
+        <h2>पञ्चमुख-स्वरूप: प्रत्येक मुख का तात्पर्य</h2>
+      </div>
+      <p class="lead">यहाँ पञ्चमुख हनुमान के पाँचों मुखों के प्रतीकार्थ, मुख्य गुण और रक्षा-क्षेत्र का सरल परिचय दिया जा रहा है, ताकि साधक केवल मन्त्र-पाठ ही न करे, बल्कि प्रत्येक मुख की आन्तरिक शक्ति को समझकर उससे जुड़ सके। नीचे प्रत्येक कार्ड में बायीं ओर ध्यान-श्लोक का सम्बन्धित अंश और मुख्य गुण-रक्षा-क्षेत्र संक्षेप में दिए हैं; दायीं ओर हिन्दी भावार्थ में उसका विस्तार है।</p>
 
       <div class="verse-card">
-        <div class="verse-no">फलश्रुति 1</div>
+        <div class="verse-no"><img src="images/10.jpeg" alt="">पूर्व — वानरमुख (साहस-तेज)</div>
+        <div class="verse-body">
+          <div class="sanskrit">पूर्वं तु वानरं वक्त्रं कोटिसूर्यसमप्रभम्।
+दंष्ट्राकरालवदनं भृकुटीकुटिलेक्षणम्॥
+(— ध्यानम् श्लोक ३)
+
+मुख्यगुणाः — साहसम्, वीर्यम्, तेजस्विता,
+   संकल्प-दृढ़ता, उद्यमशीलता।
+
+रक्षा-क्षेत्रम् — प्रत्यक्ष-शत्रवः, बाह्य-संकटानि,
+   अपयश-भयं, कर्म-शैथिल्यम्।
+
+बीजपद — टं टं टं टं टं स्वाहा।</div>
+          <div class="meaning">
+            <span class="section-tag">हिन्दी भावार्थ</span>
+            <p>पूर्व दिशा का वानर-मुख श्रीहनुमानजी का मूल और प्रत्यक्ष स्वरूप है — कोटि सूर्यों के समान तेजस्वी, बल और साहस का सीधा प्रतीक। यही वह मुख है जिसमें श्रीराम के दूत और किष्किन्धा के वीर वानर की पहचान सर्वाधिक खुलकर दिखाई देती है।</p>
+            <p>यह मुख प्रत्यक्ष शत्रु, बाह्य संकट, अपयश-भय और कर्म में अनिश्चय को दूर करता है। साधक के भीतर निडरता, उद्यम और संकल्प की दृढ़ता जगाता है — वह आत्मविश्वास, जो ज़िम्मेदारी सामने आने पर पीछे नहीं हटता।</p>
+            <p>संक्षेप में — यह "करने" और "उठ खड़े होने" की शक्ति है। जब हाथ काम पर लगते हैं और मन सोचना छोड़कर सेवा में लग जाता है, तभी वानर-मुख की कृपा प्रकट होती है।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no"><img src="images/07.jpeg" alt="">दक्षिण — नरसिंहमुख (भय-नाश, उग्र रक्षा)</div>
+        <div class="verse-body">
+          <div class="sanskrit">अस्यैव दक्षिणं वक्त्रं नारसिंहं महाद्भुतम्।
+अत्युग्रतेजोवपुषं भीषणं भयनाशनम्॥
+(— ध्यानम् श्लोक ४)
+
+मुख्यगुणाः — उग्र-रक्षात्मकता, भय-नाश,
+   तमो-निरसन, मनोबल-वर्धन,
+   अन्तःशक्ति-जागरण।
+
+रक्षा-क्षेत्रम् — अदृश्य-भय, मानसिक-त्रास,
+   दुःस्वप्न, भूत-प्रेत-पिशाच-शाकिनी-डाकिन्यादि
+   सूक्ष्म-नकारात्मक-प्रभावाः, तामसिक-प्रवृत्तयः।
+
+बीजपद — ह्रां ह्रीं ह्रूं ह्रैं ह्रौं ह्रः स्वाहा।</div>
+          <div class="meaning">
+            <span class="section-tag">हिन्दी भावार्थ</span>
+            <p>दक्षिणमुख नरसिंह स्वरूप अदृश्य भय, मानसिक आतंक, बुरे स्वप्न, और सूक्ष्म नकारात्मक प्रभावों — जैसे प्रेत-पिशाच-शाकिनी-डाकिनी आदि — का संहारक है। यह वह उग्र-रक्षात्मक रूप है जो अंधकार में भी साधक के चारों ओर अग्निमय वलय बनाकर खड़ा हो जाता है।</p>
+            <p>आन्तरिक स्तर पर यह "भीतर के भय" को जलाने वाला तेज है — अकेलेपन का भय, असफलता का भय, अपमान का भय, मृत्यु का भय। नरसिंह-मुख इन सबको ध्यान-अग्नि में भस्म कर देता है।</p>
+            <p>इस मुख का जप विशेष रूप से उन क्षणों में प्रभावी माना जाता है जब मन भयग्रस्त हो, रात्रि में नींद न आती हो, या किसी अदृश्य अस्थिरता का अनुभव हो रहा हो।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no"><img src="images/21.jpeg" alt="">पश्चिम — गरुड़मुख (विष-नाश, शुद्धि)</div>
+        <div class="verse-body">
+          <div class="sanskrit">पश्चिमं गारुडं वक्त्रं वक्रतुण्डं महाबलम्।
+सर्वनागप्रशमनं विषभूतादिकृन्तनम्॥
+(— ध्यानम् श्लोक ५)
+
+मुख्यगुणाः — विष-नाशकता, सर्प-दंश-शमन,
+   सूक्ष्म-दोष-शोधन, वातावरण-शुद्धि,
+   ईर्ष्या-द्वेष-निवारण।
+
+रक्षा-क्षेत्रम् — स्थूल-विषम् (सर्प-दंशः, अन्न-विषम्),
+   सूक्ष्म-विषम् (ईर्ष्या, द्वेष, कुदृष्टिः, कलहः),
+   मानसिक-विषम् (अवसादः, क्रोधः, संशयः),
+   दूषित-वायु-वातावरणम्।
+
+बीजपद — मं मं मं मं मं स्वाहा।</div>
+          <div class="meaning">
+            <span class="section-tag">हिन्दी भावार्थ</span>
+            <p>पश्चिममुख गरुड़ स्वरूप समस्त प्रकार के विषों का नाशक है — स्थूल विष (सर्प-दंश, अन्न-विष), सूक्ष्म विष (ईर्ष्या, द्वेष, कुदृष्टि, कलह), और मानसिक विष (अवसाद, क्रोध, संशय)। यह वह शुद्ध-करने वाली शक्ति है जो साधक के तन-मन-वातावरण को निर्मल रखती है।</p>
+            <p>जैसे गरुड़जी विष्णुवाहन हैं और सर्पों के नैसर्गिक शत्रु — वैसे ही यह मुख जीवन में हर "विषाक्त" प्रभाव — चाहे शरीर का रोग हो, सम्बन्धों की कटुता हो, या मन की दूषित प्रवृत्ति हो — उसका शमन करता है।</p>
+            <p>जहाँ ज़हर हो, जहाँ बुरी संगति हो, जहाँ कानाफूसी और कलह हो — वहाँ गरुड़मुख की कृपा से धीरे-धीरे निर्विषता और निर्मलता आती है।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no"><img src="images/12.jpeg" alt="">उत्तर — वराहमुख (स्थैर्य, समृद्धि, उद्धार)</div>
+        <div class="verse-body">
+          <div class="sanskrit">उत्तरं सौकरं वक्त्रं कृष्णं दीप्तं नभोपमम्।
+पातालसिंहवेतालज्वररोगादिकृन्तनम्॥
+(— ध्यानम् श्लोक ६)
+
+मुख्यगुणाः — स्थैर्यम्, अधोगति-उद्धारः,
+   रोग-शमनम्, सम्पत्ति-दायकता,
+   मूलाधार-दृढ़ता।
+
+रक्षा-क्षेत्रम् — रोगाः, ज्वराः, दैन्यम्, दारिद्र्यम्,
+   गृह-कलहः, भूमि-सम्बन्धी-विघ्नाः,
+   जीवन-मूल-आधार-अस्थैर्यम्।
+
+बीजपद — लं लं लं लं लं स्वाहा।</div>
+          <div class="meaning">
+            <span class="section-tag">हिन्दी भावार्थ</span>
+            <p>उत्तरमुख वराह स्वरूप साधक को गिरी हुई स्थिति से ऊपर उठाने वाला है। जैसे आदि-वराह ने पृथ्वी को पाताल से उद्धार किया, वैसे ही यह मुख रोग, दरिद्रता, अस्थिरता, गृह-कलह और भूमि-सम्बन्धी विघ्नों से उद्धार करता है।</p>
+            <p>यह "जड़ें मज़बूत करने" की शक्ति है — स्वास्थ्य की जड़, सम्पत्ति की जड़, परिवार की जड़, और मन की स्थिरता की जड़। जब किसी क्षेत्र में जीवन का आधार हिल रहा हो — चाहे शारीरिक रोग हो, आर्थिक संकट हो, या घर में अशान्ति हो — तब वराह-मुख का स्मरण उसे फिर से ज़मीन पर खड़ा करता है।</p>
+            <p>इसलिए यह केवल "रक्षक" नहीं, "उद्धारक" मुख है — जो टूटी हुई व्यवस्थाओं को धीरे-धीरे फिर से सींचता है।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no"><img src="images/15.jpeg" alt="">ऊर्ध्व — हयग्रीवमुख (ज्ञान, वाणी, सिद्धि)</div>
+        <div class="verse-body">
+          <div class="sanskrit">ऊर्ध्वं हयाननं घोरं दानवान्तकरं परम्।
+येन वक्त्रेण विप्रेन्द्र तारकाख्यं महासुरम्।
+जघान शरणं तत्स्यात्सर्वशत्रुहरं परम्॥
+(— ध्यानम् श्लोक ७–८)
+
+मुख्यगुणाः — ज्ञानम्, वाणी-शुद्धिः, स्मृतिः,
+   बुद्धि-तीक्ष्णता, सर्वकार्य-सिद्धिः,
+   सात्त्विक-संकल्प-शक्तिः।
+
+रक्षा-क्षेत्रम् — अज्ञानम्, तमस्, स्मृति-दोषाः,
+   वाणी-दोषाः, अध्ययन-विघ्नाः,
+   कार्य-असिद्धिः, संकल्प-दौर्बल्यम्।
+
+बीजपद — रुं रुं रुं रुं रुं स्वाहा।</div>
+          <div class="meaning">
+            <span class="section-tag">हिन्दी भावार्थ</span>
+            <p>ऊर्ध्वमुख हयग्रीव स्वरूप ज्ञान, वाणी, स्मृति, बुद्धि, सूझ-बूझ और शुभ कार्यों की सिद्धि का सूचक है। यह वह उच्चतम मुख है जो साधक को तमस से सत्त्व की ओर, अज्ञान से ज्ञान की ओर, और छोटे संकल्पों से श्रीराम-नाम के दृढ़ संकल्प की ओर ले जाता है।</p>
+            <p>विद्यार्थी, साधक, शिक्षक, वक्ता, लेखक, और किसी भी प्रकार के दीर्घ बौद्धिक कार्य में संलग्न व्यक्ति इस मुख की कृपा से वाणी की स्पष्टता, स्मृति की दृढ़ता और मन की एकाग्रता पाते हैं।</p>
+            <p>जब किसी निर्णय में संदेह हो, बुद्धि अस्पष्ट हो, या वाणी अटक रही हो — तब हयग्रीव-मुख का जप मन को ऊँचाई की दिशा देता है।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p><strong>संक्षिप्त सार</strong></p>
+        <p>पञ्चमुख का तात्पर्य यह है कि साहस (पूर्व), अदृश्य भय का नाश (दक्षिण), विष का शोधन (पश्चिम), जीवन की स्थिरता (उत्तर) और ज्ञान की उच्चता (ऊर्ध्व) — ये पाँचों एक साथ साधक के चारों ओर रक्षात्मक मण्डल बनाते हैं। किसी एक मुख से नहीं, सम्मिलित पाँचों से ही पञ्चमुखी हनुमत्-कवच की पूर्ण कृपा प्रकट होती है।</p>
+        <p class="small">सङ्क्षेपेण: साहसं पूर्वतः, भय-नाशनं दक्षिणतः, विष-शुद्धिः पश्चिमतः, स्थैर्य-समृद्धिः उत्तरतः, ज्ञान-सिद्धिश्चोर्ध्वतः — एतत्पञ्चविधं रक्षाचक्रं साधकं परिवृत्य तिष्ठति॥</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-banner">
+        <img src="images/20.jpeg" class="banner-img" alt="फलश्रुति">
+        <h2 class="phalshruti-title">फलश्रुति और पाठ-फल</h2>
+      </div>
+
+      <div class="panel">
+        <p><strong>फलश्रुति-टिप्पणी</strong></p>
+        <p>यहाँ श्लोक-संख्या १५ से २१ तक उसी पारम्परिक क्रम में रखी गई है जिसमें पूर्ववर्ती ध्यान और मन्त्रांश १ से १४ तक चलते हैं। संख्याएँ मूल पाठ-प्रवाह के अनुरूप रखी गई हैं, ताकि साधक किसी पूर्ण संस्करण से मिलान करना चाहे तो कर सके।</p>
+      </div>
+
+      <div class="verse-card">
+        <div class="verse-no"><img src="images/29.jpeg" alt="">फलश्रुति 1</div>
         <div class="verse-body">
           <div class="sanskrit">इदं कवचं पठित्वा तु महाकवचं पठेन्नरः।
 एकवारं जपेत्स्तोत्रं सर्वशत्रुनिवारणम्॥ १५॥
@@ -626,7 +994,7 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">फलश्रुति 2</div>
+        <div class="verse-no"><img src="images/30.jpeg" alt="">फलश्रुति 2</div>
         <div class="verse-body">
           <div class="sanskrit">चतुर्वारं पठेन्नित्यं सर्वरोगनिवारणम्।
 पञ्चवारं पठेन्नित्यं सर्वलोकवशङ्करम्॥ १७॥
@@ -641,7 +1009,7 @@
       </div>
 
       <div class="verse-card">
-        <div class="verse-no">फलश्रुति 3</div>
+        <div class="verse-no"><img src="images/33.jpeg" alt="">फलश्रुति 3</div>
         <div class="verse-body">
           <div class="sanskrit">अष्टवारं पठेन्नित्यमिष्टकामार्थसिद्धिदम्।
 नववारं पठेन्नित्यं राजभोगमवाप्नुयात्॥ १९॥
@@ -659,12 +1027,13 @@
       </div>
 
       <div class="closing">
+        <img src="images/37.jpeg" class="closing-art" alt="समापन प्रार्थना">
         <p><strong>समापन प्रार्थना</strong></p>
         <p>हे पञ्चमुख वीर हनुमान, मेरे भीतर के भय को साहस में, भ्रम को विवेक में, दुर्बलता को सेवा-बल में और अस्थिरता को श्रीराम-नाम की दृढ़ता में रूपान्तरित कीजिए।</p>
         <p>श्रीरामदूतं शरणं प्रपद्ये। ॐ श्री हनुमते नमः॥</p>
       </div>
 
-      <p class="source-note">पाठ-संकलन का आधार प्रचलित “पञ्चमुखी हनुमान कवच” पाठ है। इस पुस्तिका में संस्कृत अंशों के साथ सरल हिन्दी भावार्थ जोड़े गए हैं ताकि घर में पाठ करना सहज हो।</p>
+      <p class="source-note">पाठ-संकलन का आधार प्रचलित <em>सुदर्शनसंहिता</em>-सम्बद्ध “श्री पञ्चमुखहनुमत्कवचम्” पाठ रखा गया है। प्रारम्भिक दिग्बन्ध-न्यास, जप-विनियोग, करन्यास, अङ्गन्यास, ध्यानम्, मुख-मन्त्र और फलश्रुति उसी परम्परा के अनुसार संक्षेप में संयोजित किए गए हैं; हिन्दी भावार्थ और गृह-पाठ मार्गदर्शन संपादकीय रूप से सरल भाषा में जोड़े गए हैं।</p>
     </section>
   </main>
 </body>
